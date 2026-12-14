@@ -1,0 +1,1654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKAI Space Master Deck</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout: 1280x720 board slides scaled to fill the viewport between a thin nav bar and a Back/Next bar. Light only, per the SKAI Space design system. */
+:root{
+  color-scheme:light;
+  --app:#E7EBF4; --paper:#F7F8FC; --card:#FFFFFF; --tint:#EEF2FB; --tint2:#E4EAF8;
+  --navy:#232B57; --ink:#2C3459; --mu:#5B6380; --dim:#8C93AB; --line:#E1E6F0;
+  --brand:#3B4B9B; --blue:#2D55B5; --deep:#223D87; --sky:#5AA3DE; --cyan:#33B5E0;
+  --orange:#F46E36; --orangeS:#FDEEE6; --cyanS:#E3F4FB; --blueS:#E6ECFA;
+  --fd:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif;
+  --fb:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --sh:0 1px 2px rgba(35,43,87,.05),0 6px 18px rgba(35,43,87,.06);
+}
+html,body{height:100%}
+body{background:var(--app);color:var(--ink);font-family:var(--fb);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.app,.overlay .bar{-webkit-user-select:none;user-select:none}
+.app input{-webkit-user-select:text;user-select:text}
+h1,h2,h3{margin:0;font-family:var(--fd);text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+a{color:var(--blue)}
+
+/* ── shell ── */
+.app{height:100%;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr)}
+.bar{display:flex;align-items:center;gap:10px;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--card);border-bottom:1px solid var(--line)}
+.bar.bot{border-bottom:0;border-top:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--fd);font-weight:800;color:var(--brand);white-space:nowrap;font-size:14px}
+.brand img{height:26px;width:auto}
+.tabs{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:none;padding:6px 10px;border-radius:7px;font-size:12.5px;color:var(--mu);cursor:pointer;white-space:nowrap}
+.tab:hover{background:var(--tint)}
+.tab.on{background:var(--blueS);color:var(--deep);font-weight:600}
+.tab b{font-weight:500;font-size:11px;color:var(--dim);margin-left:4px}
+select.jump{font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);max-width:230px}
+.btn{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:7px 16px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;color:var(--navy)}
+.btn:hover{background:var(--tint)}
+.btn.pri{background:var(--deep);color:#fff;border-color:var(--deep)}
+.btn.pri:hover{background:var(--blue)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sm{padding:5px 11px;font-size:12px;font-weight:500}
+.count{font-size:12.5px;color:var(--mu);min-width:96px;text-align:center;font-variant-numeric:tabular-nums}
+.spacer{flex:1}
+
+/* ── stage ── */
+.viewport{position:relative;overflow:hidden;display:grid;place-items:center;min-height:0}
+.stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--paper);border-radius:6px;box-shadow:0 2px 6px rgba(35,43,87,.08),0 18px 40px rgba(35,43,87,.08);padding:26px 40px 14px;display:none;flex-direction:column;gap:12px;overflow:hidden;isolation:isolate}
+.slide.on{display:flex}
+.slide::before{content:"";position:absolute;right:-40px;top:-140px;width:430px;height:570px;background:url(art.jpg) center/cover no-repeat;mix-blend-mode:multiply;opacity:.42;z-index:-1;-webkit-mask-image:radial-gradient(ellipse at 80% 25%,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse at 80% 25%,#000 30%,transparent 70%);pointer-events:none}
+.logo{position:absolute;top:16px;right:30px;width:78px;height:auto}
+.head{display:flex;flex-direction:column;gap:5px;padding-right:110px}
+.eb{font-family:var(--fd);font-weight:700;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);display:flex;gap:10px;align-items:center}
+.eb.o{color:var(--orange)}
+.tbf{font-family:var(--fb);letter-spacing:.04em;font-size:10.5px;font-weight:600;color:var(--orange);background:var(--orangeS);border-radius:99px;padding:2px 9px;text-transform:none}
+.ttl{font-size:32px;font-weight:700;color:var(--navy);letter-spacing:-.015em;line-height:1.12}
+.sub{color:var(--mu);font-size:14.5px;max-width:86ch}
+.body{flex:1;min-height:0;display:grid;gap:12px}
+.foot{display:flex;gap:16px;align-items:center;font-size:10.5px;color:var(--dim);padding-top:2px}
+.foot .src{flex:1;min-width:0}
+.foot .pg{font-family:var(--fd);font-weight:700;color:var(--brand);font-size:11px;letter-spacing:.04em}
+.notes{display:none;position:absolute;left:40px;right:40px;bottom:30px;z-index:5;font-size:12px;color:#7A3A12;background:#FFF6EF;border:1px solid #F7C3A6;border-radius:10px;padding:9px 14px;line-height:1.45;box-shadow:var(--sh)}
+.shownotes .notes{display:block}
+.notes b{font-weight:700}
+.notes ul{margin:2px 0 0;padding-left:16px}
+
+/* ── components ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:14px 16px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.card.t{background:var(--tint);box-shadow:none;border-color:var(--tint2)}
+.card.deep{background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;border:0}
+.card.top-o{border-top:4px solid var(--orange)} .card.top-c{border-top:4px solid var(--cyan)} .card.top-b{border-top:4px solid var(--blue)}
+.h3{font-family:var(--fd);font-weight:700;font-size:16px;color:var(--navy);line-height:1.25}
+.card.deep .h3{color:#fff}
+.lbl{font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.card.deep .lbl{color:#BFD0F7}
+.p{font-size:13px;color:var(--mu);line-height:1.45}
+.card.deep .p{color:#E2E9FB}
+.sm{font-size:12.5px} .xs{font-size:11.5px} .mu{color:var(--mu)} .dim{color:var(--dim)}
+.k{font-family:var(--fd);font-weight:800;color:var(--brand);font-size:30px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.k.o{color:var(--orange)} .k.c{color:var(--cyan)}
+.card.deep .k{color:#fff}
+.badge{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:inline-grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:13px}
+.badge.o{background:var(--orange);border-radius:7px}
+.badge.c{background:var(--cyan)}
+.badge.w{background:#fff;color:var(--deep)}
+.hrow{display:flex;gap:10px;align-items:center}
+.banner{background:linear-gradient(90deg,var(--deep),#3462C6);color:#fff;border-radius:12px;padding:12px 20px;display:flex;gap:16px;align-items:center;box-shadow:var(--sh)}
+.banner b{font-family:var(--fd);font-weight:700}
+.banner .em{color:#9FD8F2;font-style:italic}
+.chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;background:var(--blueS);color:var(--deep);font-weight:600;white-space:nowrap}
+.card.sw{background:linear-gradient(135deg,#E3F6FC,#FFFFFF 70%);border:2px solid var(--cyan);position:relative;padding-right:96px;box-shadow:0 6px 22px rgba(51,181,224,.25)}
+.card.sw .h3{color:#0F6D8C}
+.swi{position:absolute;right:12px;bottom:8px;width:76px;height:auto}
+.chip.c{background:var(--cyanS);color:#16799B}
+.chip.o{background:var(--orangeS);color:#B9480F}
+.chip.w{background:rgba(255,255,255,.16);color:#fff}
+.fill{display:inline-block;min-width:64px;border-bottom:1.5px dashed #F3A57E;color:#C25A22;font-size:12px;font-weight:500;padding:0 2px;line-height:1.3}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.grid{display:grid;gap:12px;min-width:0}
+ul.list{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+ul.list li{display:flex;gap:8px;font-size:13px;color:var(--ink)}
+ul.list li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-top:7px}
+.statrow{display:flex;gap:12px;align-items:center;padding:9px 12px;background:var(--tint);border-radius:9px}
+.statrow .k{font-size:26px;min-width:78px}
+.card>.statrow{flex:1}
+.ans{font-family:var(--fd);font-weight:800;font-size:19px;line-height:1.15;color:var(--brand);letter-spacing:-.01em}
+.top-o .ans{color:var(--orange)}
+.faq .p{font-size:13.5px;line-height:1.5}
+.faq .h3{font-size:13px;color:var(--mu);font-weight:600}
+.faq .card{padding:11px 14px;gap:4px}
+.cardb{display:block}
+.cardb>table{height:100%}
+table.tall td{padding-block:10px}
+.ph ul{font-size:11px}
+button.ph{font:inherit;text-align:left;cursor:pointer;color:inherit}
+button.ph:hover{border-color:var(--sky);box-shadow:0 6px 20px rgba(45,85,181,.16)}
+.ph .more{font-size:11px;font-weight:600;color:var(--blue)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(23,30,64,.45);display:grid;place-items:center;padding:20px}
+.modal .box{background:#fff;border-radius:14px;max-width:760px;width:100%;max-height:85vh;overflow:auto;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal td{font-size:13px}
+
+/* tables */
+.tw{overflow:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;padding:7px 10px;border-bottom:1.5px solid var(--line)}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.t{white-space:nowrap;color:var(--mu);font-variant-numeric:tabular-nums;font-size:12px}
+tr:last-child td{border-bottom:0}
+.o-ch{background:var(--orangeS);color:#B9480F} .o-cg{background:var(--blueS);color:var(--deep)} .o-sh{background:#EEF0F4;color:#5B6380}
+.own{font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:600;white-space:nowrap}
+
+/* comparison rows */
+.cmp{display:grid;grid-template-columns:1fr 28px 1fr;gap:8px 6px;align-items:stretch}
+.cmp .hd{font-family:var(--fd);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:center;color:#C0392B}
+.cmp .hd.b{color:#1E8A5B}
+.cx{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink)}
+.cx::before{content:"×";color:var(--dim);font-size:16px;line-height:1}
+.cmp .cx{background:#FDEEEE;border-color:#F4C7C3;color:#7A2B22}
+.cmp .cx::before{color:#D9534F;font-weight:700}
+.cmp .ck{background:linear-gradient(90deg,#17784F,#25A06A)}
+.cmp .ck::before{color:#C9F2DD}
+.ck{background:linear-gradient(90deg,var(--deep),var(--blue));color:#fff;border-radius:9px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:13px;font-weight:500}
+.ck::before{content:"✓";color:#9FD8F2;font-weight:700}
+.ar{display:grid;place-items:center;color:var(--sky);font-size:15px}
+
+/* bars */
+.bars{display:grid;gap:6px}
+.bar-r{display:grid;grid-template-columns:1fr 120px 44px;gap:10px;align-items:center;font-size:12.5px}
+.bar-t{height:10px;background:var(--tint);border-radius:99px;overflow:hidden}
+.bar-f{height:100%;background:var(--blue);border-radius:99px}
+.bar-f.lo{background:var(--sky)}
+.bar-r .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;color:var(--navy)}
+
+/* timeline */
+.tl{position:relative;height:126px;margin:-4px 16px}
+.tl-axis{position:absolute;left:0;right:0;top:61px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--sky),var(--deep))}
+.tl-ticks{position:absolute;left:0;right:0;top:68px;height:8px}
+.tl-ticks i{position:absolute;top:0;width:1px;height:6px;background:var(--line)}
+.tl-pt{position:absolute;top:55px;transform:translateX(-50%);width:150px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tl-pt.up{top:auto;bottom:calc(100% - 70px);flex-direction:column-reverse}
+.tl-pt.first{transform:translateX(-12px);align-items:flex-start;text-align:left}
+.tl-pt.last{transform:translateX(calc(-100% + 12px));align-items:flex-end;text-align:right}
+.tl-pt .d{font-family:var(--fd);font-weight:800;font-size:14px;color:var(--orange)}
+.tl-pt .dot{width:15px;height:15px;border-radius:50%;background:#fff;border:3.5px solid var(--blue);flex:none}
+.tl-pt.last .dot{background:var(--orange);border-color:var(--orange)}
+.tl-pt .w{font-size:12.5px;line-height:1.3;color:var(--navy);font-weight:500}
+.phases{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:5px;box-shadow:var(--sh);min-width:0}
+.ph .tw2{font-family:var(--fd);font-weight:800;color:var(--orange);font-size:13px}
+.ph .n{font-family:var(--fd);font-weight:700;color:var(--navy);font-size:12.5px;line-height:1.25}
+.ph ul{margin:0;padding-left:14px;font-size:11.5px;color:var(--mu);display:grid;gap:2px}
+
+/* checklist */
+.mstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mstrip span{font-size:11px;padding:5px 8px;border-radius:7px;background:var(--card);border:1px solid var(--line);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mstrip span b{font-family:var(--fd);color:var(--dim);margin-right:4px}
+.mstrip span.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.mstrip span.on b{color:#FFB48F}
+.ckt td{padding:3px 10px;font-size:12px;line-height:1.3}
+.ckt tr.phr td{background:var(--tint);padding:4px 10px;border-bottom:0;font-family:var(--fd);font-weight:700;font-size:12px;color:var(--navy)}
+.ckt tr.phr td .tw2{color:var(--orange);margin-right:8px}
+.ckt tr.phr td .r{float:right;font-family:var(--fb);font-weight:500;color:var(--mu);font-size:11.5px}
+.ref{font-size:10.5px;color:var(--dim)}
+
+/* matrix */
+.mx td,.mx th{text-align:center}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.mx td{padding:5.5px 8px}
+.mk{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--blue)}
+.mk.o2{background:transparent;border:2.5px solid var(--orange)}
+.mx .grp td{background:var(--tint);font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);text-align:left}
+
+/* domain grid */
+.dg{display:grid;grid-template-columns:132px repeat(10,minmax(0,1fr));gap:3px;font-size:10.5px;line-height:1.15}
+.dg .cc.tbd{background:transparent;border:1.5px dashed #C9D3EA;color:var(--dim);font-style:italic;display:grid;place-items:center;text-align:center}
+.dg .hd{font-family:var(--fd);font-weight:700;font-size:10.5px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;padding:2px 8px}
+.dg .dm{font-family:var(--fd);font-weight:700;color:var(--navy);padding:4px 9px;border-left:4px solid var(--c);background:var(--card);border-radius:6px;display:flex;align-items:center;font-size:12px}
+.dg .cc{padding:3px 6px;background:var(--card);border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+
+/* cycle */
+.cyc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.cy{position:relative}
+.cy:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--sky);font-size:16px;font-weight:700}
+
+/* embed */
+.embed-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;min-height:0;box-shadow:var(--sh)}
+.embed-wrap iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.overlay{position:fixed;inset:0;z-index:50;background:var(--app);display:grid;grid-template-rows:auto 1fr;padding-top:env(safe-area-inset-top,0px)}
+.overlay iframe{width:100%;height:100%;border:0;background:#fff}
+
+/* calculator */
+.calc label{display:grid;grid-template-columns:1fr 104px;gap:8px;align-items:center;font-size:13px;color:var(--ink)}
+.calc input{font:inherit;font-weight:600;font-size:13.5px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);width:100%;text-align:right;font-variant-numeric:tabular-nums}
+.calc input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--blueS)}
+.hl{background:var(--orangeS);color:#B9480F;border-radius:4px;padding:0 4px;font-weight:600}
+
+/* cover */
+.cover{padding:30px 0 22px 56px}
+.cover::before{display:none}
+.cover .art{position:absolute;right:0;top:0;height:100%;width:auto;z-index:-1;pointer-events:none}
+.cover .clogo{width:150px;height:auto}
+.cover .ttl{font-size:96px;font-weight:800;color:var(--brand);letter-spacing:-.03em;line-height:1}
+.cover .sub{font-size:20px;max-width:30ch;color:var(--mu);line-height:1.4}
+.quote{display:inline-block;border:1.5px solid var(--brand);border-radius:99px;padding:10px 34px;font-family:var(--fd);font-style:italic;font-weight:600;font-size:20px;color:var(--brand)}
+.agenda{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:760px}
+.agenda button{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:10px;padding:9px 11px;text-align:left;cursor:pointer;box-shadow:var(--sh)}
+.agenda button:hover{border-color:var(--sky)}
+.agenda .n{font-family:var(--fd);font-weight:800;color:var(--orange);font-size:12px}
+.agenda .t{font-family:var(--fd);font-weight:700;color:var(--navy);font-size:12.5px;display:block;line-height:1.2;margin-top:2px}
+.agenda .r{font-size:11px;color:var(--dim)}
+
+/* mission links */
+.screen .mlink{flex:1}
+.mlink{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--sh)}
+.mlink:hover{border-color:var(--sky)}
+.mlink .go{margin-left:auto;font-family:var(--fd);font-weight:700;font-size:12.5px;color:#fff;background:var(--orange);border-radius:8px;padding:7px 12px;white-space:nowrap}
+.screen{background:linear-gradient(150deg,#1C2A66,#2D55B5);border-radius:12px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:10px}
+.screen .dots i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+
+
+/* first week */
+.wk-lane{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+.wk-lane:last-child{border-bottom:0}
+.wk-head{padding:0 0 6px;border-bottom:1.5px solid var(--line)}
+.wk-name{font-family:var(--fd);font-weight:700;font-size:13px}
+.wk-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px 6px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%)}
+.wk-day{font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding-left:4px}
+.wk-bar{font-size:12px;line-height:1.25;color:var(--ink);padding:4px 8px;border-radius:0 6px 6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reflow .wk-lane{grid-template-columns:1fr}
+.reflow .wk-bar{white-space:normal}
+/* market charts */
+.qtxt{font-family:var(--fb);font-size:12px;fill:var(--ink)}
+.qlab{font-family:var(--fd);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.qax{font-family:var(--fd);font-weight:700;font-size:11.5px;fill:var(--mu)}
+.qtick{font-size:10.5px;fill:var(--dim)}
+[data-tip]{cursor:default}
+.tip{position:absolute;z-index:20;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(35,43,87,.18);padding:9px 12px;font-size:12px;color:var(--ink);max-width:280px;line-height:1.4}
+.tip b{font-family:var(--fd);color:var(--navy)}
+table.td th{font-size:9.5px;letter-spacing:.06em;padding:5px 6px;text-align:center;vertical-align:bottom;line-height:1.2}
+table.td th:first-child{text-align:left}
+table.td td{padding:3px 6px;text-align:center;font-size:12px}
+table.td td:first-child{text-align:left;font-weight:600;color:var(--navy);white-space:nowrap}
+table.td tr.us td{background:var(--orangeS)}
+table.td tr.us td:first-child{color:#B9480F}
+table.td .grp{border-left:1.5px solid var(--line)}
+table.td .y{color:#1E8A5B;font-weight:700} table.td .n{color:#C9CFDD} table.td .q{color:var(--dim)}
+.hb{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums;font-size:11px;color:var(--mu)}
+.hb svg{width:16px;height:16px}
+.hb-key{display:inline-block;width:10px;height:10px;border-radius:50%;background:conic-gradient(var(--deep) 0 60%,#DDE3F0 0);vertical-align:-1px;margin-right:4px}
+.ws{display:grid;grid-template-columns:200px 1fr 30px 56px;gap:6.5px 8px;align-items:center;margin-top:6px}
+.ws .l{font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws .t{height:13px;background:var(--tint);border-radius:0 4px 4px 0;position:relative}
+.ws .f{height:100%;border-radius:0 4px 4px 0}
+.ws .v{font-size:12px;font-weight:600;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+.ws .u{text-align:center;font-size:12px;font-weight:700}
+.ws .sep{grid-column:1/-1;height:1px;background:var(--line);margin:2px 0}
+.sw0{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+
+/* v7 components */
+.tag-int{font-family:var(--fb);letter-spacing:.04em;font-size:10.5px;font-weight:700;color:#B42318;background:#FDE8E7;border:1px solid #F5B4AE;border-radius:99px;padding:2px 9px;text-transform:none}
+.note-top{display:flex;gap:10px;align-items:center;background:#FFF4EC;border:1px solid #F7C3A6;border-radius:10px;padding:8px 14px;font-size:13px;color:#7A3A12}
+.conv{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px 60px;padding-bottom:4px}
+.cnode{background:var(--tint);border:1px solid var(--tint2);border-radius:10px;padding:9px 12px;position:relative;z-index:1}
+.cname{font-family:var(--fd);font-weight:800;font-size:17px;color:var(--brand)}
+.cstat{font-size:11.5px;color:var(--ink);margin-top:3px}
+.carrows{grid-column:1/-1;width:100%;height:30px;margin:-4px 0 -6px}
+.chub{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--brand);border-radius:99px;padding:5px 16px 5px 8px;font-family:var(--fd);color:var(--brand);font-size:15px;box-shadow:var(--sh)}
+.cmp .ar{font-size:13px}
+.olg{display:flex;gap:9px;align-items:flex-start}
+.olg i{flex:none;width:18px;height:18px;border-radius:50%;margin-top:2px}
+.olg b{display:block;font-family:var(--fd);font-size:13px;color:var(--navy)}
+.olg span{font-size:11.5px;color:var(--mu);line-height:1.35;display:block}
+.tri{position:relative;min-height:0}
+.tri-lines{position:absolute;inset:0;width:100%;height:100%}
+.tcard{position:absolute;width:390px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+.t-top{left:50%;top:0;transform:translateX(-50%)}
+.t-left{left:0;bottom:0}
+.t-right{right:0;bottom:0}
+.tstats{display:flex;gap:8px}
+.tstats>div{flex:1;background:var(--tint);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:2px}
+.tstats .k{font-size:22px}
+.tstats span{font-size:11px;color:var(--mu);line-height:1.3}
+.tcenter{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:170px;height:170px;border-radius:50%;background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-shadow:0 10px 30px rgba(34,61,135,.3)}
+.tcenter b{font-family:var(--fd);font-size:24px}
+.tcenter span{font-size:12px;color:#D6E0FA;margin-top:4px}
+.card.diff{border:2px solid var(--orange);box-shadow:0 6px 20px rgba(244,110,54,.18);position:relative;padding-top:18px}
+.card.diff .h3{font-weight:800}
+.diff-tag{position:absolute;top:-10px;left:14px;background:var(--orange);color:#fff;font-family:var(--fd);font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:2px 10px}
+.card.diff.sw{background:linear-gradient(135deg,#FFF4EC,#FFFFFF 70%);padding-right:90px}
+.card.diff.sw .h3{color:var(--navy)}
+.card.diff.sw .swi{width:64px;bottom:6px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;min-height:0}
+.fstep{background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;padding:10px 22px 10px 30px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);display:flex;flex-direction:column;justify-content:center;gap:3px}
+.fstep:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:16px;border-radius:10px 0 0 10px}
+.fstep:nth-child(2){background:linear-gradient(135deg,#2848A0,#3460C6)}
+.fstep:nth-child(3){background:linear-gradient(135deg,#2D55B5,#3B6FD0)}
+.fstep:nth-child(4){background:linear-gradient(135deg,#2C6CC0,#3A86D6)}
+.fstep:nth-child(5){background:linear-gradient(135deg,#F46E36,#F68A55)}
+.fstep b{font-family:var(--fd);font-size:13.5px}
+.fstep span{font-size:11.5px;color:#E2E9FB;line-height:1.3}
+.fstep:nth-child(5) span{color:#FFF1E8}
+table.bom td{padding:1px 6px;font-size:12px;line-height:1.18}
+table.bom th{padding:4px 6px}
+table.bom tr.bg td{background:var(--tint);font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);padding:3px 6px}
+.bgt{float:right;color:var(--navy);letter-spacing:0;text-transform:none;font-size:11.5px}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fff}
+.stp button{border:0;background:var(--tint);width:22px;height:16px;cursor:pointer;font-weight:700;color:var(--deep);line-height:1}
+.stp button:hover{background:var(--blueS)}
+.stp input{width:46px;border:0;text-align:center;font:inherit;font-size:12px;font-weight:600;color:var(--navy);-moz-appearance:textfield;padding:0}
+.stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stp input.chg{color:var(--orange)}
+.capbar{position:relative;height:14px;background:rgba(255,255,255,.18);border-radius:99px;margin:6px 0 14px}
+.capbar>div{height:100%;border-radius:99px;background:#9FD8F2;transition:width .25s}
+.capbar>div.over{background:#FF9B6E}
+.capbar i{position:absolute;top:-4px;width:2px;height:22px;background:#fff}
+.capbar span{position:absolute;top:18px;transform:translateX(-50%);font-size:10.5px;color:#fff;font-weight:600;white-space:nowrap}
+.cbk{background:rgba(255,255,255,.12);border-radius:8px;padding:5px 8px}
+.cbk b{display:block;font-family:var(--fd);font-size:14px}
+.cbk span{font-size:10.5px;color:#D6E0FA}
+.calc label input{text-align:left}
+.ystrip{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;gap:4px}
+.yb{padding:10px 22px 10px 28px;color:#fff;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);display:flex;flex-direction:column;gap:2px}
+.yb b{font-family:var(--fd);font-size:14px}.yb span{font-size:11.5px;line-height:1.3}
+.yb.y1{background:#2D55B5;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-left:16px;border-radius:10px 0 0 10px}
+.yb.y2{background:linear-gradient(90deg,#2D55B5 0 50%,#F46E36 50%)}.yb.y3{background:#F46E36}.yb.y4{background:#1E7F57;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,14px 50%);border-radius:0 10px 10px 0}
+.fq-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.fq-tab{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:12.5px;font-weight:600;color:var(--mu);cursor:pointer}
+.fq-tab b{font-weight:600;color:var(--dim);margin-left:4px}
+.fq-tab.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.fq-tab.on b{color:#BFD0F7}
+.fq-view{overflow:hidden;min-height:0}
+.fq-track{display:flex;height:100%;transition:transform .35s ease}
+.fq-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+.fq-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;box-shadow:var(--sh);padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fq-card .q{font-family:var(--fd);font-weight:700;font-size:16px;color:var(--navy);line-height:1.3}
+.fq-card .a{font-size:13.5px;color:var(--mu);line-height:1.5}
+.fq-card.new{border-top-color:var(--orange)}
+.fq-card.new .a{color:#C25A22;font-style:italic;border:1.5px dashed #F3B596;border-radius:8px;padding:6px 10px;margin-top:auto}
+.fq-card .n{font-size:10.5px;color:var(--dim);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.fq-dots{display:flex;gap:6px}
+.fq-dots button{width:9px;height:9px;border-radius:50%;border:0;background:#C9D2E6;padding:0;cursor:pointer}
+.fq-dots button.on{background:var(--deep);width:22px;border-radius:99px}
+.ph .one{font-size:13px;color:var(--ink);line-height:1.4}
+.ph .done{margin-top:6px;background:var(--tint);border-radius:8px;padding:6px 8px;font-size:11.5px;color:var(--navy);line-height:1.35}
+.ph .done b{display:block;font-family:var(--fd);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:2px}
+.qline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}
+.qline::before{content:"";position:absolute;left:4%;right:4%;top:24px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--orange),var(--cyan),var(--deep))}
+.qn{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.qn .badge{width:auto;min-width:28px;padding:0 6px;border-radius:99px;margin-bottom:2px}
+.qn b{font-family:var(--fd);font-size:14px;color:var(--navy)}
+.qn span:last-child{font-size:11.5px;color:var(--mu);line-height:1.35}
+.mpanel{gap:4px}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow b{display:block;font-family:var(--fd);font-size:13.5px;color:var(--navy)}
+.mrow span{font-size:11.5px;color:var(--mu)}
+.qchip{font-size:10.5px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.qchip.b{background:var(--blueS);color:var(--deep)}.qchip.o{background:var(--orangeS);color:#B9480F}
+.gov{position:relative;min-height:0}
+.gnode{position:absolute;width:300px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:10px 14px;display:flex;flex-direction:column;gap:4px;z-index:1}
+.gname{font-family:var(--fd);font-weight:800;font-size:18px;color:var(--navy)}
+.gwho{display:block;font-family:var(--fb);font-weight:600;font-size:11px;color:var(--mu)}
+.g-top{left:50%;top:0;transform:translateX(-50%);width:330px;text-align:center;border-top:4px solid var(--cyan)}
+.g-left{left:0;bottom:0;border-top:4px solid var(--blue)}
+.g-right{right:0;bottom:0;border-top:4px solid var(--orange)}
+.gnode ul.list li{font-size:12px}
+.gnode ul.list.o li::before{background:var(--orange)}
+.elab{position:absolute;z-index:2;font-size:11.5px;font-weight:600;color:var(--deep);background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap;box-shadow:var(--sh)}
+.e-l{left:21%;top:40%}.e-r{right:21%;top:40%}.e-b{left:50%;bottom:150px;transform:translateX(-50%);color:#B9480F;white-space:normal;text-align:center;width:220px;border-radius:12px;line-height:1.35}
+.maps{display:flex;gap:10px;align-items:center}
+.mapc{flex:1;display:flex;gap:9px;align-items:center;background:var(--card);border:1.5px solid var(--cyan);border-radius:10px;padding:4px 12px}
+.mapc .badge{width:22px;height:22px;font-size:11px}
+.mapc b{display:block;font-family:var(--fd);font-size:13px;color:var(--navy)}
+.mapc span{font-size:11px;color:var(--mu)}
+.ev{background:var(--tint);border-radius:9px;padding:8px 10px;border-left:3px solid var(--orange)}
+.ev b{display:block;font-family:var(--fd);font-size:13px;color:var(--navy)}
+.ev span{font-size:11.5px;color:var(--mu)}
+.formula{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:700;font-size:14px}
+.formula span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 14px;color:var(--navy)}
+.formula i{font-style:normal;color:var(--orange);font-size:18px}
+.formula .fx{background:var(--deep);color:#fff;border-color:var(--deep)}
+.unit{flex:1;gap:8px;padding:10px 14px}
+.uhead{display:flex;align-items:baseline;gap:10px}
+.uhead b{font-family:var(--fd);font-size:17px;color:var(--navy)}
+.upair{display:grid;grid-template-columns:1fr 30px 1fr;gap:4px;flex:1;min-height:0}
+.uarrow{display:grid;place-items:center;color:var(--orange);font-size:22px;font-weight:700}
+.mtile{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:#fff;min-height:0}
+.thumb{flex:1;min-height:0;overflow:hidden;background:var(--tint)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cthumb{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:10px}
+.cthumb span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.cthumb b{font-family:var(--fd);font-weight:800;font-size:22px;line-height:1.1;margin-top:4px}
+.mt-b{display:flex;align-items:center;gap:8px;padding:7px 10px}
+.mt-b b{font-family:var(--fd);font-size:13px;color:var(--navy);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:var(--blueS);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.mtag.k{color:#1E7F57;background:#E2F3EA}
+.playbtn,.go{font-family:var(--fd);font-weight:700;font-size:12px;color:#fff;background:var(--orange);border-radius:8px;padding:5px 10px;text-decoration:none;white-space:nowrap}
+.kitchip{font-size:11px;font-weight:600;color:#1E7F57;white-space:nowrap}
+.clean-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.clean-list li{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink);background:var(--tint);border-radius:8px;padding:7px 10px}
+.clean-list li::before{content:"✓";color:var(--blue);font-weight:700}
+.openbtn{display:flex;flex-direction:column;align-items:center;margin-top:auto;background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;text-decoration:none;font-family:var(--fd);font-weight:700;font-size:14px;border-radius:10px;padding:10px}
+.openbtn span{font-family:var(--fb);font-weight:500;font-size:11px;color:#D6E0FA}
+.mlink2{display:flex;gap:10px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:var(--sh);color:inherit}
+.mlink2 img{width:96px;height:54px;object-fit:cover;border-radius:7px}
+.mlink2 b{display:block;font-family:var(--fd);font-size:13.5px;color:var(--navy)}
+.mlink2>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.moat{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:10px;padding:8px 10px;box-shadow:var(--sh)}
+.moat b{display:block;font-family:var(--fd);font-size:13.5px;color:var(--navy)}
+.moat span{font-size:11.5px;color:var(--mu);line-height:1.35}
+.lagbox{display:flex;gap:14px;align-items:center;background:#FFF4EC;border:1px solid #F7C3A6;border-radius:12px;padding:10px 14px}
+.lags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1}
+.lag{background:#fff;border-radius:8px;padding:6px 10px;border:1px solid #F7D3BF}
+.lag b{display:block;font-family:var(--fd);font-size:12.5px;color:#7A3A12}
+.lag span{font-size:11px;color:var(--mu)}
+table.td td.rk{font-family:var(--fd);font-weight:800;color:var(--navy)}
+table.td td.gcell{text-align:left;white-space:nowrap}
+.gbar{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.gbar svg{width:66px;height:10px;flex:none}
+table.td tr.us .gbar{color:#B9480F}
+table.td th .gax{display:block;font-weight:600;letter-spacing:.02em;color:var(--dim);font-size:9px;text-transform:none}
+table.td .sc{font-weight:700;color:var(--navy)}
+.reflow .tri,.reflow .gov{display:flex;flex-direction:column;gap:10px}
+.reflow .tri-lines,.reflow .elab{display:none}
+.reflow .tcard,.reflow .gnode,.reflow .tcenter{position:static;transform:none;width:auto}
+.reflow .tcenter{width:auto;height:auto;border-radius:12px}
+.reflow .conv{grid-template-columns:1fr}
+.reflow .flow,.reflow .ystrip,.reflow .qline,.reflow .lags,.reflow .fq-page,.reflow .maps{grid-template-columns:1fr!important;display:grid}
+.reflow .fstep,.reflow .yb{clip-path:none!important;border-radius:10px;padding-left:14px}
+.reflow .fq-page{grid-template-rows:none}
+.reflow .upair{grid-template-columns:1fr}
+.reflow .uarrow{display:none}
+.reflow .formula{flex-wrap:wrap}
+.reflow .lagbox{flex-direction:column;align-items:stretch}
+
+
+.own2{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.own2.on{border-color:var(--orange);background:#FFF4EC}
+.own2 .chip{flex:none;min-width:74px;justify-content:center}
+.own2 b{display:block;font-family:var(--fd);font-size:13.5px;color:var(--navy)}
+.own2 span:not(.chip){font-size:12px;color:var(--mu);line-height:1.35}
+.clean-list.big li{font-size:14px;padding:9px 12px}
+.ycmp{display:grid;gap:6px}
+.ycmp div{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.18);padding-top:6px;font-size:12.5px}
+.ycmp span{color:#D6E0FA}
+.cbars{display:grid;gap:7px;flex:1;align-content:space-evenly}
+.cb{display:grid;grid-template-columns:44px 1fr 60px;gap:10px;align-items:center;font-size:14px;color:#D6E0FA}
+.cb i{height:16px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.cb em{display:block;height:100%;border-radius:99px;background:#9FD8F2}
+.cb b{font-family:var(--fd);color:#fff;text-align:right}
+.cb.hi em{background:#FF9B6E}.cb.hi span,.cb.hi b{color:#FFC2A6}
+.evg .ev{display:flex;flex-direction:column;justify-content:center;padding:10px 14px}
+.evg .ev b{font-size:15px}.evg .ev span{font-size:12.5px}
+.cycf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cycf div{background:var(--tint);border-radius:9px;padding:8px 10px}
+.cycf b{display:block;font-family:var(--fd);font-size:16px;color:var(--deep)}
+.cycf span{font-size:11.5px;color:var(--mu)}
+.reflow .cycf{grid-template-columns:1fr 1fr}
+.fq-card .q{font-size:17px}.fq-card .a{font-size:14px}
+
+
+/* v8 */
+.tb5 td{padding-top:5px!important;padding-bottom:5px!important}
+.upair{grid-template-rows:minmax(0,1fr)}
+.mtile{min-height:0}
+.thumb{position:relative}
+.thumb img{position:absolute;inset:0}
+.bomkey{display:flex;gap:14px;font-size:11px;color:var(--mu);padding:2px 4px}
+.bomkey span{display:flex;align-items:center;gap:5px}
+.bomkey i{width:10px;height:10px;border-radius:3px;display:block}
+.bomkey .k1{background:var(--orange)}.bomkey .k2{background:var(--sky)}.bomkey .k3{background:var(--deep)}.bomkey .k4{background:#C9D2E6}
+.cc-mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--tint);border-radius:10px;padding:4px}
+.cc-mode button{border:0;background:transparent;border-radius:8px;padding:6px 12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:1px;color:var(--mu);font:inherit;font-size:11.5px}
+.cc-mode button b{font-family:var(--fd);font-size:15px;color:var(--navy)}
+.cc-mode button:hover{background:rgba(255,255,255,.6)}
+.cc-mode button.on{background:#fff;box-shadow:0 1px 5px rgba(35,43,87,.16)}
+.cc-mode button.on b{color:var(--deep)}
+.cc-mode button.on::after{content:"";height:3px;border-radius:2px;background:var(--orange);margin-top:4px;width:28px}
+.bom.cc-t td{padding:6px 8px;font-size:13.5px;line-height:1.25}
+.cc-t td:first-child{font-weight:600;color:var(--navy)}
+.cc-sub{display:block;font-size:11px;font-weight:400;color:var(--mu)}
+.cc-t tr.gr td:first-child,.cc-t tr.gr td:last-child b{color:var(--dim)}
+.cc-t tr.gr td:first-child>span:first-child{text-decoration:line-through}
+.bom.cc-t tr.cc-rest td{background:var(--paper);padding-top:9px;padding-bottom:9px;vertical-align:top}
+.cc-t tr.cc-rest td:first-child{border-left:3px solid #C9D2E6}
+.cc-t tr.cc-rest .cc-sub{font-size:12px;line-height:1.5;margin-top:4px}
+.cc-t tfoot td{border-bottom:0;border-top:1.5px solid var(--navy);font-family:var(--fd);font-weight:800;font-size:15px;color:var(--navy);padding-top:9px}
+.cc-sum{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 22px;padding:12px 18px;align-items:start}
+.cc-c{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cc-c .k{font-size:32px}
+.cc-c .xs{color:#D6E0FA}
+.cc-n{background:rgba(255,255,255,.95);margin-top:4px;align-self:flex-start}
+.cc-n button{width:30px;height:30px;font-size:16px}
+.cc-n output{width:56px;font-family:var(--fd);font-size:20px}
+.cc-bar{grid-column:1/-1;margin:8px 0 16px}
+#ccStatus{align-self:flex-start;font-size:12px;padding:3px 10px}
+#ccStatus.ok{background:#D5F2E3;color:#1E7F57}
+#ccStatus.over{background:#FFE1D2;color:#B9480F}
+.cc-tab td{font-size:15px;padding-top:11px!important;padding-bottom:11px!important}
+.cc-tab tbody tr{cursor:pointer}
+.cc-tab tbody tr:hover td{background:var(--tint)}
+.cc-tab tr.sel td{background:var(--blueS)}
+.cc-tab tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--orange)}
+.cc-tab .cap{color:var(--dim);font-weight:500;font-size:11px;margin-left:6px}
+.cc-tab .fit{color:#1E7F57;font-weight:700}
+.cc-tab .ovr{color:#B9480F;font-weight:700}
+.reflow .cc-sum{grid-template-columns:1fr 1fr}
+.reflow .cc-sum .cc-c:first-child{grid-column:1/-1}
+.stp output{display:inline-block;width:40px;text-align:center;font-size:12px;font-weight:700;color:var(--navy)}
+tr.chg .stp output{color:var(--orange)}
+.qa{display:inline-block;min-width:30px;font-weight:600;font-size:12px;color:var(--navy)}
+.qa.a{padding-left:8px;border-left:3px solid var(--sky)}
+.qa.f{padding-left:8px;border-left:3px solid #C9D2E6;color:var(--mu)}
+.tgw{display:inline-flex;align-items:center;gap:8px}
+.tg{width:34px;height:19px;border-radius:99px;border:0;background:#C9D2E6;position:relative;cursor:pointer;padding:0;flex:none}
+.tg span{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.tg.on{background:var(--deep)}.tg.on span{left:17px}
+table.bom tr.off td:first-child,table.bom tr.off td:last-child{color:var(--dim);text-decoration:line-through}
+.feefix{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mu)}
+.feefix b{display:block;font-family:var(--fd);font-size:20px;color:var(--deep);background:var(--blueS);border-radius:8px;padding:6px 10px}
+.wk6 .wk-track{grid-template-columns:1.3fr repeat(5,minmax(0,1fr));background:linear-gradient(90deg,rgba(244,110,54,.07) 0 20.5%,transparent 20.5%)}
+.wk6 .wk-day.pre{color:var(--orange)}
+.wk6 .wk-bar.pre{white-space:normal;text-overflow:clip}
+
+
+/* v9 */
+.hl-o{color:var(--orange)}
+.statrow.hl40{border:2px solid var(--orange);background:linear-gradient(135deg,#FFF4EC,#FFFFFF 75%);box-shadow:0 6px 20px rgba(244,110,54,.16)}
+.statrow.hl40 .k{color:var(--orange)}
+.y4p{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.18);padding-top:8px;font-size:13px;color:#D6E0FA}
+.deep .fill{color:#FFC2A6;border-bottom-color:#FFC2A6;min-width:110px;text-align:right}
+
+
+/* v10: section dividers */
+.slide.divider::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(180deg,var(--orange),var(--deep))}
+.dv{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;min-height:0;padding:0 10px}
+.dv-l{display:flex;flex-direction:column;gap:10px}
+.dv-num{font-family:var(--fd);font-weight:800;font-size:128px;line-height:.9;color:transparent;-webkit-text-stroke:2.5px var(--orange);letter-spacing:-.02em}
+.ttl.dv-ttl{font-size:54px;line-height:1.04;max-width:none}
+.dv-l .sub{font-size:17px;max-width:44ch}
+.dv-parts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dv-p{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:600;color:var(--mu);cursor:pointer}
+.dv-p.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.dv-r{display:flex;flex-direction:column;gap:10px}
+.dv-list{display:grid;gap:10px}
+.dv-item{display:grid;grid-template-columns:44px 1fr auto 18px;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--sh);text-align:left;font:inherit;cursor:pointer;width:100%;color:inherit}
+.dv-item:hover{border-color:var(--blue)}
+.dv-n{font-family:var(--fd);font-weight:800;font-size:18px;color:var(--blue);background:var(--blueS);border-radius:10px;height:40px;display:grid;place-items:center}
+.dv-t{font-family:var(--fd);font-weight:700;font-size:15.5px;color:var(--navy);line-height:1.3}
+.dv-tag{font-size:10.5px;font-weight:700;color:#B42318;background:#FDE8E7;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.dv-go{color:var(--orange);font-weight:700}
+.dv-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px;max-width:600px}
+.dv-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:2px}
+.dv-stat b{font-family:var(--fd);font-weight:800;font-size:26px;line-height:1.05;color:var(--brand);font-variant-numeric:tabular-nums}
+.dv-stat.o{border-color:#F7C3A6;background:linear-gradient(135deg,#FFF4EC,#fff 75%)}
+.dv-stat.o b{color:var(--orange)}
+.dv-stat span{font-size:12px;color:var(--mu);line-height:1.35}
+.reflow .dv-stats{grid-template-columns:1fr}
+.reflow .dv{grid-template-columns:1fr;gap:20px;padding:0}
+.reflow .dv-num{font-size:64px}
+.reflow .ttl.dv-ttl{font-size:34px}
+.reflow .dv-item{grid-template-columns:36px 1fr 14px}
+.reflow .dv-tag{grid-column:2}
+
+
+/* v11: slide 1 learning widget */
+.lrn-line{font-size:13.5px;color:var(--ink);line-height:1.45}
+.lrn-line b{color:var(--navy)}
+.lrn-doms{display:flex;flex-wrap:wrap;gap:5px}
+.lrn-d{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px;font:inherit;font-size:12px;font-weight:600;color:var(--mu);cursor:pointer}
+.lrn-d i{width:8px;height:8px;border-radius:50%;display:block}
+.lrn-d.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.lrn-flow{flex:1;display:grid;grid-template-columns:1fr 18px 1.45fr 18px 1fr;align-items:center;gap:4px;min-height:0}
+.lf{border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;min-width:0;height:100%;justify-content:center}
+.lf-k{font-family:var(--fd);font-weight:700;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.lf b{font-family:var(--fd);font-size:16px;color:var(--navy);line-height:1.25}
+.lf-x{font-size:12px;color:var(--mu);line-height:1.35}
+.lf-d{--dc:#33B5E0;background:var(--tint);border:2px dashed var(--dc)}
+.lf-m{background:#fff;border:1px solid var(--line);box-shadow:var(--sh);gap:2px}
+.lf-m svg{width:100%;max-width:200px;height:auto}
+.lf-s{background:linear-gradient(135deg,var(--deep),var(--blue));transition:box-shadow .2s,transform .2s}
+.lf-s .lf-k{color:#BFD0F7}.lf-s b{color:#fff}.lf-s .lf-x{color:#D6E0FA}
+.lf-s.on{box-shadow:0 0 0 4px rgba(244,110,54,.45),0 10px 24px rgba(34,61,135,.3);transform:scale(1.03)}
+.lf-ar{color:var(--orange);font-weight:800;font-size:18px;text-align:center}
+#lrnWheel .ws{cursor:pointer;transition:opacity .2s}
+#lrnWheel .ws.dim{opacity:.28}
+#lrnWheel .ws:focus{outline:none}
+.lrn-cap{display:flex;align-items:center;gap:10px;background:var(--tint);border-radius:9px;padding:7px 10px;font-size:12px;color:var(--mu);min-height:44px}
+.lrn-cap>div{flex:1}.lrn-cap b{color:var(--navy);font-family:var(--fd)}
+/* slide 3 hub */
+.hub{display:grid;grid-template-columns:1fr 210px 1fr;gap:0;min-height:0}
+.hub-col{display:flex;flex-direction:column;justify-content:space-around;gap:10px;position:relative;padding-top:24px}
+.hub-h{position:absolute;top:0;left:0;font-family:var(--fd);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.hub-h.o{color:var(--orange);left:auto;right:0}
+.hub-c{position:relative}
+.hub-c svg{position:absolute;left:0;top:24px;width:100%;height:calc(100% - 24px)}
+.hub-core{position:absolute;left:50%;top:calc(50% + 12px);transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 10px 30px rgba(34,61,135,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.hub-core img{width:62px}.hub-core b{font-family:var(--fd);font-size:16px;color:var(--brand)}
+.hn{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;box-shadow:var(--sh);padding:14px 16px}
+.hn-i{flex:none;width:46px;height:46px;border-radius:12px;background:var(--blueS);display:grid;place-items:center}
+.hn-i svg{width:24px;height:24px;fill:none;stroke:var(--deep);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hn-i img{width:40px;height:40px;object-fit:contain}
+.hn b{display:block;font-family:var(--fd);font-size:17px;color:var(--navy)}
+.hn span{font-size:12.5px;color:var(--mu)}
+.hn.o{border:2px solid var(--orange);border-left-width:4px;background:linear-gradient(135deg,#FFF4EC,#fff 70%)}
+.hn.o .hn-i{background:#FDE3D4}.hn.o .hn-i svg{stroke:#C2501B}
+/* room */
+.room-wrap{display:flex;flex-direction:column;gap:8px;min-height:0;justify-content:center}
+.room{position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line)}
+.room img{display:block;width:100%;height:auto}
+.hs{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--orange);color:#fff;font-family:var(--fd);font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .15s,background .15s;padding:0}
+.hs.on{background:var(--deep);transform:translate(-50%,-50%) scale(1.25)}
+.room-cap{font-size:12.5px;color:var(--mu)}.room-cap b{color:var(--navy)}
+.zi{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:9px;cursor:default;transition:background .15s}
+.zi.on{background:var(--blueS)}
+.zn{flex:none;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-family:var(--fd);font-weight:800;font-size:11px;display:grid;place-items:center;margin-top:1px}
+.zi.on .zn{background:var(--deep)}
+.zi b{display:block;font-family:var(--fd);font-size:13.5px;color:var(--navy)}
+.zi span{font-size:11.5px;color:var(--mu);line-height:1.35}
+.spec{display:flex;gap:8px;flex-wrap:wrap}
+.spec span{flex:1;min-width:120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--mu);text-align:center}
+.spec b{font-family:var(--fd);font-size:16px;color:var(--deep)}
+/* session journey */
+.jr{display:grid;grid-template-columns:132px 1fr 1fr 1.25fr;grid-template-rows:auto 1fr 1fr 1fr;gap:8px 10px;min-height:0}
+.jr-h{font-family:var(--fd);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border-bottom:2px solid var(--line);padding-bottom:5px}
+.jr-l{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.jr-l b{font-family:var(--fd);font-size:16px}.jr-l span{font-size:11px;opacity:.85}
+.jr-l.s{background:linear-gradient(135deg,var(--deep),var(--blue))}
+.jr-l.t{background:linear-gradient(135deg,#167EA6,#33B5E0)}
+.jr-l.k{background:linear-gradient(135deg,#D9561D,#F68A55)}
+.jr-c{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.jr-mid{align-items:center}
+.jr-note{font-size:11.5px;color:var(--dim);border:1.5px dashed var(--line);border-radius:99px;padding:5px 12px}
+.jx{display:flex;gap:9px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;box-shadow:var(--sh);font-size:12.5px;color:var(--ink);line-height:1.3;transition:opacity .2s,box-shadow .2s,transform .2s}
+.jx i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--fd);font-weight:800;font-size:11px;color:#fff}
+.jx.s{border-left:4px solid var(--blue)}.jx.s i{background:var(--blue)}
+.jx.t{border-left:4px solid var(--cyan)}.jx.t i{background:#1E9CC8}
+.jx.k{border-left:4px solid var(--orange)}.jx.k i{background:var(--orange)}
+.jx.der{background:transparent;box-shadow:none;border-style:dashed;border-left-style:solid;color:var(--mu);font-size:11.5px}
+.jx.der i{background:transparent;color:var(--dim);font-size:15px}
+.jx.on{box-shadow:0 0 0 3px rgba(244,110,54,.45),var(--sh);transform:scale(1.02)}
+.jx.dim{opacity:.35}
+.jr-route{gap:4px}
+.jr-then{align-self:center;font-size:11px;font-weight:700;color:var(--orange);letter-spacing:.08em;text-transform:uppercase}
+.jr-then::before{content:"↓ "}
+.jr-bar{display:flex;align-items:center;gap:12px;background:#FFF4EC;border:1px solid #F7C3A6;border-radius:10px;padding:8px 12px;font-size:13px;color:#7A3A12}
+.reflow .lrn-flow{grid-template-columns:1fr;gap:6px}
+.reflow .lf-ar{transform:rotate(90deg)}
+.reflow .hub{grid-template-columns:1fr;gap:10px}
+.reflow .hub-c{height:170px}.reflow .hub-c svg{display:none}
+.reflow .hub-h{position:static}.reflow .hub-col{padding-top:0}
+.reflow .jr{grid-template-columns:1fr;grid-template-rows:none}
+.reflow .jr-h{display:none}
+.reflow .zl{order:2}
+
+
+/* v12: MOU-to-launch Gantt */
+.gt{overflow:hidden}
+.gt-row{display:grid;grid-template-columns:128px 1fr;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:5px 0}
+.gt-row:last-child{border-bottom:0}
+.gt-lab{border-left:4px solid var(--c);padding-left:8px}
+.gt-lab b{font-family:var(--fd);font-size:14px;color:var(--c)}
+.gt{position:relative}
+.gt-track{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.7fr) minmax(0,.8fr) minmax(0,1.3fr);grid-auto-flow:row dense;gap:3px 5px}
+.gt-grid{position:absolute;left:152px;right:14px;top:10px;bottom:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.7fr) minmax(0,.8fr) minmax(0,1.3fr);column-gap:5px;pointer-events:none;z-index:0}
+.gt-grid i{border-left:1px solid var(--line)}
+.gt-grid i:first-child{border-left:0}
+.gt-grid i.m30,.gt-grid i.m35{border-left:2px dashed var(--orange);margin-left:-3px}
+.gt-grid i.m35{background:rgba(244,110,54,.07)}
+.gt-head{border-bottom:1.5px solid var(--line);padding:17px 0 4px}
+.gt-wk{border:0;background:none;text-align:left;cursor:pointer;padding:2px 6px;border-radius:7px;font:inherit;display:flex;flex-direction:column}
+.gt-wk:hover{background:var(--tint)}
+.gt-wk b{font-family:var(--fd);font-size:12.5px;color:var(--navy)}.gt-wk span{font-size:10.5px;color:var(--dim)}
+.gt-wk.w6 b{color:var(--orange)}
+.gt-ms{position:absolute;top:-17px;font-size:10.5px;font-weight:700;color:var(--orange);white-space:nowrap;background:var(--card);padding:0 4px;border-radius:4px}
+.gt-ms.m0{left:2px}
+.gt-ms.m30{left:calc((100% - 30px) * .69118 + 25px - 4px);transform:translateX(-100%)}
+.gt-ms.m35{left:calc((100% - 30px) * .80882 + 30px + 2px)}
+.gt-ms.big{font-size:11px;background:var(--orange);color:#fff;padding:1px 7px;border-radius:99px}
+.gb{font-size:12px;line-height:1.25;color:var(--ink);background:color-mix(in srgb,var(--c) 12%,#fff);border-left:3px solid var(--c);border-radius:0 6px 6px 0;padding:5px 8px}
+.gt-row.drv .gb{background:color-mix(in srgb,var(--c) 16%,#fff);font-weight:500}
+.gt-div{padding:4px 0 2px;border-bottom:1px solid var(--line)}
+.gt-div span{font-family:var(--fd);font-weight:700;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+/* engagement */
+.mhero{position:relative;margin:0 -16px 4px;padding:12px 16px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.mhero.b{background:linear-gradient(135deg,var(--deep),var(--blue))}.mhero.o{background:linear-gradient(135deg,#D9561D,#F68A55)}
+.mhero .mh-n{font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.mhero b{font-family:var(--fd);font-size:26px;line-height:1.1}
+.mhero span{font-size:12.5px;opacity:.92}
+.mhero .mh-big{position:absolute;right:14px;top:6px;font-family:var(--fd);font-weight:800;font-size:46px;opacity:.18}
+.yr{display:grid;grid-template-columns:1.6fr repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
+.yr-l{background:var(--blueS);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center}
+.yr-l b{font-family:var(--fd);font-size:13.5px;color:var(--navy)}.yr-l span{font-size:11px;color:var(--mu);line-height:1.35}
+.yr-c{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 9px;box-shadow:var(--sh)}
+.yr-c .badge{width:auto;min-width:26px;padding:0 5px;border-radius:99px;flex:none}
+.yr-c b{display:block;font-family:var(--fd);font-size:12.5px;color:var(--navy)}.yr-c span{font-size:11px;color:var(--mu)}
+/* roles and responsibilities */
+.rn-who{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.rw{border-radius:12px;padding:9px 14px;display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);border-top:4px solid var(--c)}
+.rw.s{--c:var(--cyan)}.rw.cg{--c:var(--deep)}.rw.ch{--c:var(--orange)}
+.rw span{font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.rw b{font-family:var(--fd);font-size:16px;color:var(--navy)}.rw em{font-style:normal;font-size:12px;color:var(--mu)}
+table.rn{width:100%;border-collapse:collapse}
+table.rn th{text-align:left;font-family:var(--fd);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 8px;border-bottom:2px solid var(--line)}
+table.rn th.cg{color:var(--deep)}table.rn th.ch{color:#B9480F}
+table.rn td{padding:6px 8px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink);vertical-align:middle;width:40%}
+table.rn tr:last-child td{border-bottom:0}
+table.rn td.ra{width:20%;font-family:var(--fd);font-weight:700;color:var(--navy);font-size:13px}
+.ld,.su{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:1px 8px;margin-right:7px}
+.ld{background:var(--deep);color:#fff}.su{background:#EEF0F4;color:#5B6380}
+table.rn td:nth-child(3) .ld{background:var(--orange)}
+.na{color:#C9D2E6}
+.esc{display:flex;align-items:center;gap:8px;background:#FFF4EC;border:1px solid #F7C3A6;border-radius:12px;padding:8px 12px}
+.esc-l{font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#B9480F;width:110px;flex:none}
+.esc-s{flex:1;display:flex;gap:7px;align-items:center;font-size:12px;color:#5B3A22;line-height:1.3}
+.esc-s .badge{flex:none;width:22px;height:22px;font-size:11px}
+.esc i{font-style:normal;color:#E08A5E;font-weight:700}
+/* calculator extras */
+.need{font-size:12.5px;color:var(--navy);background:var(--orangeS);border-radius:8px;padding:6px 10px;margin-top:auto}
+.reflow .gt-row{grid-template-columns:1fr}
+.reflow .gt-track{grid-template-columns:repeat(7,minmax(110px,1fr));overflow-x:auto}
+.reflow .gt-grid,.reflow .gt-ms{display:none}
+.reflow .rn-who,.reflow .yr{grid-template-columns:1fr}
+.reflow .esc{flex-direction:column;align-items:stretch}.reflow .esc i{display:none}
+
+
+/* v13: slide 1 framework */
+.fw{flex:1;display:grid;grid-template-columns:1fr 16px 1.75fr 16px 0.85fr;align-items:center;gap:4px;min-height:0}
+.fw-b{border-radius:12px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;height:100%;justify-content:center;min-width:0}
+.fw-k{font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.fw-b b{font-family:var(--fd);font-size:15px;color:var(--navy);line-height:1.25}
+.fw-b span:not(.fw-k){font-size:11.5px;color:var(--mu);line-height:1.35}
+.fw-d{background:var(--tint);border:2px dashed var(--sky)}
+.fw-d b{font-size:13.5px}
+.fw-m{background:#fff;border:1px solid var(--line);box-shadow:var(--sh);padding:8px 6px}
+.fw-m svg{width:100%;height:auto;max-width:290px}
+.fw-st{font-family:var(--fd);font-weight:700;font-size:12.5px}
+.fw-num{font-family:var(--fd);font-weight:800;font-size:11px}
+.fw-c1{font-family:var(--fd);font-weight:800;font-size:13px;fill:#232B57}.fw-c2{font-size:9.5px;fill:#5B6380}
+.fw-s{background:linear-gradient(135deg,var(--deep),var(--blue))}
+.fw-s .fw-k{color:#BFD0F7}.fw-s b{color:#fff}.fw-s span:not(.fw-k){color:#D6E0FA}
+.fw-s img{width:62px;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.fw-ar{color:var(--orange);font-weight:800;font-size:18px;text-align:center}
+/* slide 3 popovers */
+.hn{position:relative}
+.hn.o{cursor:help;outline:none}
+.hn.o:hover,.hn.o:focus{box-shadow:0 8px 24px rgba(244,110,54,.25)}
+.hn-more{position:absolute;right:10px;top:8px;font-size:14px;color:#C2501B}
+.hn-i.pp{background:#0F1E45;overflow:hidden}.hn-i.pp img{width:40px;height:46px;object-fit:cover}
+.pop{display:none;position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);width:400px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 44px rgba(17,34,61,.25);padding:14px 16px;gap:12px;cursor:default}
+.pop::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;background:#fff;border-right:1px solid var(--line);border-top:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+.hn.o:hover .pop,.hn.o:focus .pop,.hn.o:focus-within .pop{display:flex}
+.pop-img{width:96px;flex:none;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);align-self:center}
+.pop-h{font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:3px}
+.pop-h.o{color:#C2501B;margin-top:8px}
+.pop p{font-size:12.5px;color:var(--ink);line-height:1.45;margin:0}
+/* room 3D */
+.room3d{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#e8ecf1;min-height:0}
+.room3d iframe{width:100%;height:100%;border:0;display:block}
+
+.thumb img{object-position:50% 22%}
+button.zi{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:inherit}
+button.zi:hover,.zi.on{background:var(--blueS)}
+.zd{display:flex!important;gap:6px;margin-top:4px}
+.zd i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--deep);border:1px solid var(--line);background:#fff;border-radius:99px;padding:2px 8px;cursor:pointer}
+.zd i:hover{border-color:var(--blue)}
+.zo .zn{background:var(--deep)}
+/* session connectors */
+.jr{position:relative;column-gap:30px}
+.jr .jx>i{display:none}
+.jr .jx{padding:9px 12px}
+.jx.der{border-style:dashed}
+.jr-lines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.jx{position:relative;z-index:1}
+.jr-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* Gantt owners */
+.gt-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink)}
+.gl-t{font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.gl{display:flex;align-items:center;gap:6px;font-weight:600}
+.gl i{width:14px;height:14px;border-radius:4px;display:block;border-left:4px solid var(--gc);background:var(--gb)}
+.gl.cg,.gb.cg{--gc:#223D87;--gb:#E3EAF8}.gl.ch,.gb.ch{--gc:#D9561D;--gb:#FDEBDD}.gl.sh,.gb.sh{--gc:#1E7F57;--gb:#E2F3EA}
+.gt .gb{background:var(--gb);border-left:3px solid var(--gc);font-size:11.5px;line-height:1.22;padding:4px 7px}
+.gt .gt-row.drv .gb{background:var(--gb)}
+.gt-lab{border-left:4px solid #C9D2E6}.gt-lab b{color:var(--navy)}
+.reflow .fw{grid-template-columns:1fr}
+.reflow .fw-ar{transform:rotate(90deg)}
+.reflow .pop{position:static;transform:none;width:auto;margin-top:10px;flex-direction:column}
+.reflow .pop::after{display:none}
+.reflow .room3d{height:60vh}
+
+/* v14: curriculum mapping */
+.cmap{padding:4px 16px 6px;gap:0;justify-content:space-between}
+.cm-r{display:grid;grid-template-columns:210px 290px minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.cm-r:last-child{border-bottom:0}
+.cm-h{padding:6px 0 6px;border-bottom:1.5px solid var(--line)}
+.cm-h>span{font-family:var(--fd);font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.cm-ticks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-right:30px}
+.cm-ticks i{font-style:normal;font-family:var(--fd);font-weight:700;font-size:11.5px;color:var(--mu);text-align:center}
+.cm-n{display:flex;flex-direction:column;gap:1px;border-left:4px solid var(--c);padding-left:10px}
+.cm-n .t{font-family:var(--fd);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.cm-n b{font-family:var(--fd);font-size:15.5px;color:var(--navy);line-height:1.2}
+.cm-n .by{font-size:11.5px;color:var(--mu);line-height:1.3}
+.cm-g{display:flex;align-items:center;gap:6px}
+.cm-s{flex:1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.cm-s i{height:20px;border-radius:4px;background:#E9EDF6}
+.cm-s i.on{background:var(--c)}
+.cm-s i.dz{background:repeating-linear-gradient(135deg,var(--c) 0 3px,#FFD9C6 3px 6px)}
+.cm-more{width:24px;font-family:var(--fd);font-size:11px;font-weight:800;color:var(--c);white-space:nowrap}
+.cm-a{font-size:12.5px;color:var(--mu);line-height:1.4}
+.cm-m{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink);line-height:1.4}
+.cm-m::before{content:"✓";flex:none;width:19px;height:19px;border-radius:50%;background:var(--blueS);color:var(--deep);font-weight:800;font-size:11px;display:grid;place-items:center;margin-top:1px}
+.cm-r.us{background:linear-gradient(90deg,#FFF1E8,rgba(255,241,232,0) 80%);border-radius:10px;margin:2px -10px 0;padding-left:10px;padding-right:10px;border-bottom-color:transparent}
+.cm-r.us .cm-m{color:var(--navy);font-weight:500}
+.cm-r.us .cm-m::before{background:var(--orange);color:#fff}
+.cm-r[data-tip]{cursor:default;transition:background .15s}
+.cm-r[data-tip]:not(.us):hover{background:var(--tint)}
+.cm-key{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#E2E9FB}
+.cm-key i{width:14px;height:10px;border-radius:2px;display:block;background:repeating-linear-gradient(135deg,#F46E36 0 3px,#FFD9C6 3px 6px)}
+.reflow .cm-r{grid-template-columns:1fr;gap:6px;margin:0}
+.reflow .cm-h{display:none}
+
+/* v15: product pop-ups (slide 3) */
+.hn.o{cursor:pointer}
+.hn.o .pop{display:none!important}
+.hn-more{display:inline-flex;align-items:center;gap:4px;font-family:var(--fd);font-size:11px;font-weight:700;color:#C2501B;top:7px;right:10px}
+.pd .box{max-width:860px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.pd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:18px 22px 12px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#FFF4EC,#fff 60%)}
+.pd-top h3{font-family:var(--fd);font-size:22px;color:var(--navy);margin:2px 0 2px}
+.pd-top .tag{font-size:13px;color:var(--mu)}
+.pd-main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;padding:16px 22px;overflow:auto}
+.pd-vis{display:flex;flex-direction:column;gap:8px}
+.pd-vis img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;object-fit:cover;background:#F3F6FC}
+.pd-vis img.sw{object-fit:contain;padding:18px;background:linear-gradient(160deg,#EEF3FD,#FFF4EC)}
+.pd-vis .cap{font-size:11.5px;color:var(--mu);line-height:1.4}
+.pd-vis .who{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.pd-vis .who span{font-size:11px;font-weight:600;color:var(--deep);background:var(--blueS);border-radius:99px;padding:3px 9px}
+.pd-txt{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pd-txt .k{font-family:var(--fd);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.pd-txt p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.pd-fn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pd-fn div{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:9px;padding:8px 10px;background:#fff}
+.pd-fn b{display:block;font-family:var(--fd);font-size:13px;color:var(--navy);margin-bottom:2px}
+.pd-fn span{font-size:12px;color:var(--mu);line-height:1.4}
+.pd-fn div:last-child:nth-child(odd){grid-column:1/-1}
+.pd-diff{border-radius:10px;background:#FFF1E8;border:1px solid #F7C3A6;padding:10px 12px}
+.pd-diff .k{color:#B9480F}
+.pd-diff p{font-size:13px}
+.pd-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 22px 14px;border-top:1px solid var(--line)}
+.pd-dots{display:flex;gap:6px}
+.pd-dots button{width:9px;height:9px;border-radius:50%;border:0;background:#D5DDEE;padding:0;cursor:pointer}
+.pd-dots button.on{background:var(--orange)}
+.reflow .pd-main{grid-template-columns:1fr}
+.reflow .pd-fn{grid-template-columns:1fr}
+/* v15: certification logos (slide 2) */
+.cert{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:4px 12px 4px 11px;font-size:11.5px;font-weight:600;color:var(--navy);white-space:nowrap}
+.cert img{height:15px;width:auto;max-width:64px;display:block;object-fit:contain}
+.cert .cert-t{font-family:var(--fd);font-weight:800;font-size:11.5px;color:var(--navy)}
+.cert i{width:1px;height:12px;background:var(--line);display:block}
+
+/* ── reflow (narrow screens) ── */
+.reflow .viewport{display:block;overflow:auto;padding-block:10px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+.reflow .stage{width:100%;height:auto;transform:none!important}
+.reflow .slide{position:relative;inset:auto;padding:18px 16px;min-height:0}
+.reflow .cover{padding:20px 16px}
+.reflow .cover .art{opacity:.35}
+.reflow .head{padding-right:64px}
+.reflow .logo{width:54px;right:14px;top:14px}
+.reflow .ttl{font-size:24px}
+.reflow .cover .ttl{font-size:52px}
+.reflow .cover .sub,.reflow .quote{font-size:16px}
+.reflow .body{grid-template-columns:1fr!important;grid-template-rows:none!important}
+.reflow .g2,.reflow .g3,.reflow .g4,.reflow .g5,.reflow .agenda,.reflow .cyc,.reflow .phases{grid-template-columns:1fr!important;grid-template-rows:none!important}
+.reflow .body>*{grid-column:auto!important;grid-row:auto!important}
+.reflow .cy::after{display:none}
+.reflow .cmp{grid-template-columns:1fr}
+.reflow .cmp .ar,.reflow .cmp .hd{display:none}
+.reflow .bar-r{grid-template-columns:1fr 60px 40px}
+.reflow .dgw{overflow-x:auto}
+.reflow .dg{grid-template-columns:120px repeat(10,120px)}
+.reflow .tl{height:auto;margin:0}
+.reflow .tl-axis,.reflow .tl-ticks{display:none}
+.reflow .tl-pt,.reflow .tl-pt.up,.reflow .tl-pt.first,.reflow .tl-pt.last{position:static;transform:none;width:auto;text-align:left;flex-direction:row;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.reflow .mstrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reflow .embed-wrap{height:70vh!important}
+.reflow .tabs,.reflow .brand span{display:none}
+.reflow select.jump{max-width:none;flex:1;min-width:0}
+.reflow .notes{position:static;margin-top:8px}
+.reflow .banner{flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){.slide.on{animation:in .2s ease-out}@keyframes in{from{opacity:.5}to{opacity:1}}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="bar">
+    <div class="brand"><img src="logo.png" alt=""><span>SKAI Space · Shared source of truth</span></div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  </div>
+  <div class="viewport" id="vp">
+    <div class="stage" id="stage">
+
+<!-- ═════════ COVER ═════════ -->
+<section class="slide cover" data-sec="Cover" data-code="S0" data-title="Cover">
+  <img class="art" src="art.jpg" alt="">
+  <img class="clogo" src="logo.png" alt="SKAI Space logo">
+  <div style="display:flex;flex-direction:column;gap:16px;margin-top:34px">
+    <div class="eb">Shared source of truth · ConveGenius × Chrysalis</div>
+    <h1 class="ttl">SKAI Space</h1>
+    <p class="sub">A skills-first learning space for Grades&nbsp;1–10.</p>
+    <div><span class="quote">“Not a lab. A launchpad.”</span></div>
+  </div>
+  <div class="agenda" id="agenda" style="margin-top:auto"></div>
+</section>
+
+<section class="slide" data-sec="What is SKAI Space" data-code="S2" data-title="Why now">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">What is SKAI Space · Why now</div>
+  <h2 class="ttl">A student in Grade 3 today will enter the job market in 2040. Most of the jobs of 2040 do not exist today</h2>
+  <p class="sub">Three forces are converging on every school at once. Together they make skills a must-have, not a nice-to-have.</p></div>
+  <div class="body" style="grid-template-rows:1fr auto">
+    <div class="tri">
+      <svg class="tri-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,22 17,80 83,80" fill="#EEF2FB" stroke="#5AA3DE" stroke-width="1.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/></svg>
+      <div class="tcard t-top"><div class="hrow"><span class="badge">1</span><span class="h3">Work is changing fast</span></div>
+        <div class="tstats"><div><b class="k">22%</b><span>of jobs created or lost by 2030</span></div><div><b class="k">39%</b><span>of job skills outdated</span></div><div><b class="k">44%</b><span>of young Indians not job-ready</span></div></div></div>
+      <div class="tcard t-left"><div class="hrow"><span class="badge">2</span><span class="h3">Schools have no system for skills</span></div>
+        <div class="tstats"><div><b class="k">~4%</b><span>of schools have a STEM lab</span></div><div><b class="k">0</b><span>run a skills-focused lab</span></div><div><b class="k o">90%</b><span>of parents want future skills</span></div></div></div>
+      <div class="tcard t-right"><div class="hrow"><span class="badge o">3</span><span class="h3">Policy now demands it</span></div>
+        <div class="tstats"><div><b class="k o">Aug 2027</b><span>CBSE skill labs become mandatory</span></div><div style="flex:1.3"><b class="k" style="font-size:16px">NEP 2020 · NCF-SE · Kaushal Bodh</b><span>government push on skills</span></div></div></div>
+      <div class="tcenter"><b>Why now?</b><span>All three peak before the 2027 deadline</span></div>
+    </div>
+    <div class="banner"><b>The takeaway for a school:</b><span class="em">a visible future-readiness story is no longer optional.</span></div>
+  </div>
+  <div class="foot"><span class="src"></span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="What is SKAI Space" data-code="S1" data-title="The solution">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">What is SKAI Space · The solution</div>
+  <h2 class="ttl">The solution lies in preparing the child to deal with ambiguity and for what the future holds</h2></div>
+  <div class="body" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr auto">
+    <div class="card" style="padding:12px 16px;gap:8px;justify-content:space-between">
+      <div class="lbl">Two edtech leaders, one space</div>
+      <div class="conv">
+        <div class="cnode"><div class="cname">ConveGenius</div><p class="xs mu">Builds the product, AI and academics</p><div class="cstat"><b>180M+</b> learners · <b>22+</b> states</div></div>
+        <div class="cnode"><div class="cname" style="color:#B9480F">Chrysalis</div><p class="xs mu">Brings the schools, runs sales and finance</p><div class="cstat">Owns every school relationship</div></div>
+        <svg class="carrows" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0 C25 22,50 18,50 38" fill="none" stroke="#5AA3DE" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M75 0 C75 22,50 18,50 38" fill="none" stroke="#F46E36" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+        <div class="chub"><img src="logo.png" alt="" style="height:30px"><b>SKAI Space</b></div>
+      </div>
+      <div class="lbl" style="margin-top:2px">Not a traditional lab</div>
+      <div class="cmp" style="gap:5px 6px">
+        <div class="cx">A room booked for one subject</div><div class="ar">→</div><div class="ck">A space for every child to learn future skills</div>
+        <div class="cx">Kits tied to one period</div><div class="ar">→</div><div class="ck">Domains like coding, robotics, AI and data carry skills like computational and algorithmic thinking</div>
+        <div class="cx">Counts attendance and kits</div><div class="ar">→</div><div class="ck">Skill growth, captured with evidence in a Skills Passport</div>
+      </div>
+    </div>
+    <div class="card fw-card" style="padding:12px 16px;gap:10px">
+      <div class="lbl">How a child learns here</div>
+      <p class="lrn-line">Every mission is based on a <b>domain</b> (coding, AI, robotics), follows a fixed <b>learning journey</b>, and leaves the child with a <b>skill</b>, captured in the Skills Passport.</p>
+      <div class="fw">
+        <div class="fw-b fw-d"><span class="fw-k">Domain</span><b>Domains like coding, entrepreneurship, AI and data</b><span>Used to set the mission's world</span></div>
+        <span class="fw-ar" aria-hidden="true">→</span>
+        <div class="fw-b fw-m"><span class="fw-k">Mission</span><svg viewBox="2 12 258 192" role="img" aria-label="Every mission runs four steps: research and understand, make, innovate, reflect"><path d="M135.6 52.3 A56 56 0 0 1 185.7 102.4" fill="none" stroke="#2D55B5" stroke-width="14"/><path d="M174.8 103.5 L185.9 111.9 L196.7 101.3 Z" fill="#2D55B5"/><circle cx="169.6" cy="68.4" r="10" fill="#fff" stroke="#2D55B5" stroke-width="2"/><text x="169.6" y="72.4" text-anchor="middle" class="fw-num" fill="#2D55B5">1</text><text x="184.3" y="49.7" text-anchor="start" class="fw-st" fill="#2D55B5">Research &amp;</text><text x="184.3" y="62.7" text-anchor="start" class="fw-st" fill="#2D55B5">understand</text><path d="M185.7 113.6 A56 56 0 0 1 135.6 163.7" fill="none" stroke="#33B5E0" stroke-width="14"/><path d="M134.5 152.8 L126.1 163.9 L136.7 174.7 Z" fill="#33B5E0"/><circle cx="169.6" cy="147.6" r="10" fill="#fff" stroke="#33B5E0" stroke-width="2"/><text x="169.6" y="151.6" text-anchor="middle" class="fw-num" fill="#33B5E0">2</text><text x="184.3" y="174.3" text-anchor="start" class="fw-st" fill="#33B5E0">Make</text><path d="M124.4 163.7 A56 56 0 0 1 74.3 113.6" fill="none" stroke="#F46E36" stroke-width="14"/><path d="M85.2 112.5 L74.1 104.1 L63.3 114.7 Z" fill="#F46E36"/><circle cx="90.4" cy="147.6" r="10" fill="#fff" stroke="#F46E36" stroke-width="2"/><text x="90.4" y="151.6" text-anchor="middle" class="fw-num" fill="#F46E36">3</text><text x="75.7" y="174.3" text-anchor="end" class="fw-st" fill="#F46E36">Innovate</text><path d="M74.3 102.4 A56 56 0 0 1 124.4 52.3" fill="none" stroke="#5E4FA6" stroke-width="14"/><path d="M125.5 63.2 L133.9 52.1 L123.3 41.3 Z" fill="#5E4FA6"/><circle cx="90.4" cy="68.4" r="10" fill="#fff" stroke="#5E4FA6" stroke-width="2"/><text x="90.4" y="72.4" text-anchor="middle" class="fw-num" fill="#5E4FA6">4</text><text x="75.7" y="49.7" text-anchor="end" class="fw-st" fill="#5E4FA6">Reflect</text><circle cx="130" cy="108" r="34" fill="#EEF2FB"/><text x="130" y="107" text-anchor="middle" class="fw-c1">4 steps</text><text x="130" y="121" text-anchor="middle" class="fw-c2">every mission</text></svg></div>
+        <span class="fw-ar" aria-hidden="true">→</span>
+        <div class="fw-b fw-s"><span class="fw-k">Skill</span><b>What the child keeps</b><img src="passport.jpg" alt="SKAI Space Skills Passport"><span>Stamped in the Skills Passport</span></div>
+      </div>
+    </div>
+    <div class="banner" style="grid-column:1/-1"><b style="font-size:16px">Hands-on missions. Transferable skills.</b><span class="spacer"></span><span class="chip w">Grades 1–10</span><span class="chip w">CBSE Composite Skills Lab</span><span class="chip w">NEP 2020 ready</span><span class="cert" aria-label="Certified by Google, AWS and Adobe">Certified by <i></i><img class="cert-img" data-logo="google" alt="Google"><img class="cert-img" data-logo="aws" alt="AWS"><img class="cert-img" data-logo="adobe" alt="Adobe"></span></div>
+  </div>
+  <div class="foot"><span class="src"></span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="What is SKAI Space" data-code="S3" data-title="What's inside">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">What is SKAI Space · The product</div>
+  <h2 class="ttl">As part of SKAI Space, every child gets to complete <span class="hl-o">40 missions</span> a year, and no teacher needs to be a domain expert</h2></div>
+  <div class="body" style="grid-template-rows:auto 1fr">
+    <div class="grid g3" style="gap:10px">
+      <div class="statrow hl40"><span class="k">40</span><span class="p"><b style="color:var(--navy)">missions per child, every year</b></span></div>
+      <div class="statrow" style="background:var(--card);border:1px solid var(--line)"><span class="k c">0</span><span class="p"><b style="color:var(--navy)">domain experts needed</b></span></div>
+      <div class="statrow" style="background:var(--card);border:1px solid var(--line)"><span class="k o">30</span><span class="p"><b style="color:var(--navy)">days to a launch-ready lab</b><br><span class="xs">first student walks in on Day 35</span></span></div>
+    </div>
+    <div class="hub">
+      <div class="hub-col"><div class="hub-h">In every SKAI lab</div>
+        <div class="hn"><span class="hn-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 13h18M8 17v3M16 17v3"/></svg></span><div><b>The Space</b><span>Stations, build tables, teaching panel</span></div></div><div class="hn"><span class="hn-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8M12 12v8"/></svg></span><div><b>Builder activity kits</b><span>Multiple builder activities for all domains</span></div></div><div class="hn"><span class="hn-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 14.2c2.6.2 4.5 2.2 4.5 4.8"/></svg></span><div><b>Training and support</b><span>Teacher training, CG Account Manager</span></div></div></div>
+      <div class="hub-c"><svg viewBox="0 0 240 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C70 50,70 150,120 150 M0 150 H120 M0 250 C70 250,70 150,120 150" stroke="#9FB3DF" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path d="M240 50 C170 50,170 150,120 150 M240 150 H120 M240 250 C170 250,170 150,120 150" stroke="#F7A77F" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/></svg>
+        <div class="hub-core"><img src="logo.png" alt=""><b>SKAI Space</b></div></div>
+      <div class="hub-col"><div class="hub-h o">Market differentiators · click for the full product</div>
+        <div class="hn o" tabindex="0" role="button" data-pd="mission" aria-haspopup="dialog"><span class="hn-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10 7.8l4.2 2.2-4.2 2.2z M8 20h8M12 16v4"/></svg></span><div><b>Mission platform</b><span>Problem first, then the build</span></div><span class="hn-more">More ⓘ</span><div class="pop" role="tooltip"><div><div class="pop-h">What it is</div><p>Structured digital missions for Grades 1 to 10. Each one frames a real problem first, then runs research and understand, make, innovate, reflect.</p><div class="pop-h o">How we are different</div><p>Most labs hand out kits and projects. Our missions make the child understand the problem before building, so the build becomes learning, not assembly.</p></div></div></div><div class="hn o" tabindex="0" role="button" data-pd="swiftee" aria-haspopup="dialog"><span class="hn-i"><img src="swiftee.png" alt=""></span><div><b>Swiftee, the AI companion</b><span>Hints, checks and reflection</span></div><span class="hn-more">More ⓘ</span><div class="pop" role="tooltip"><div><div class="pop-h">What it is</div><p>An AI companion inside every mission that gives hints, checks reasoning and nudges reflection for each student.</p><div class="pop-h o">How we are different</div><p>Mission-aware AI guidance: none of the 13 providers we compared offer it. It is also why teachers do not need to be domain experts.</p></div></div></div><div class="hn o" tabindex="0" role="button" data-pd="passport" aria-haspopup="dialog"><span class="hn-i pp"><img src="passport.jpg" alt=""></span><div><b>Skills Passport and dashboard</b><span>Proof of skills parents can hold</span></div><span class="hn-more">More ⓘ</span><div class="pop" role="tooltip"><img class="pop-img" src="passport.jpg" alt="SKAI Space Future Explorer Skills Passport"><div><div class="pop-h">What it is</div><p>A QR-linked passport: every verified mission earns a stamp, so a year of work becomes a record a parent can hold. The school gets a dashboard.</p><div class="pop-h o">How we are different</div><p>An evidence-linked Skills Passport: none of the 13 providers we compared offer one. Proof of skills, not just attendance.</p></div></div></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src"></span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="What is SKAI Space" data-code="R1" data-title="The room">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">What is SKAI Space · The room</div>
+  <h2 class="ttl">The school gets the entire lab set up for a nominal upfront fee</h2></div>
+  <div class="body" style="grid-template-columns:2.1fr 1fr;grid-template-rows:1fr auto">
+    <div class="room3d"><iframe id="room3dFrame" data-src="room3d.html" title="Interactive 3D model of a SKAI Space room"></iframe></div>
+    <div class="card zl" style="padding:12px 14px;gap:5px"><div class="lbl">Inside the room · click to fly there</div>
+      <button type="button" class="zi" data-rv="west" data-hl="1"><span class="zn">1</span><div><b>Solo stations</b><span>15 window-side seats, one tablet each, for solo missions with Swiftee</span></div></button>
+      <button type="button" class="zi" data-rv="group" data-hl="2"><span class="zn">2</span><div><b>Build tables</b><span>5 tables of 3, each with a tablet on a stand and a builder activity kit</span></div></button>
+      <button type="button" class="zi" data-rv="mission" data-hl="3"><span class="zn">3</span><div><b>Mission Control wall</b><span>Teaching panel for briefings, demos and showcases</span></div></button>
+      <button type="button" class="zi" data-rv="skill" data-hl="4"><span class="zn">4</span><div><b>North wall, two designs</b><span>A skill wall, or TV and grade-wise kit storage</span><span class="zd"><i data-rd="skill">Skill wall</i><i data-rd="tvkit">TV + kit storage</i></span></div></button>
+      <button type="button" class="zi" data-rv="doorway" data-hl="5"><span class="zn">5</span><div><b>Entrance</b><span>Branded door and entrance arch</span></div></button>
+      <button type="button" class="zi zo" data-rv="overview" data-hl="0"><span class="zn">↺</span><div><b>Back to overview</b></div></button>
+    </div>
+    <div class="spec" style="grid-column:1/-1"><span><b>650 sq ft</b> minimum</span><span><b>30</b> students at a time</span><span><b>15</b> solo stations</span><span><b>5</b> build tables of 3</span><span><b>20</b> tablets · <b>260</b> kits</span><span><b>4G / 5G</b> internet</span></div>
+  </div>
+  <div class="foot"><span class="src">3D model of a 24.7 × 24.6 ft room · drag to orbit, scroll to zoom, use Views for more angles · the final layout adapts to each school's room</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="What is SKAI Space" data-code="J1" data-title="A session, step by step">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">What is SKAI Space · A session, step by step</div>
+  <h2 class="ttl">SKAI Space allows the school to plan better, teachers to run better and students to build better</h2></div>
+  <div class="body" style="grid-template-rows:1fr">
+    <div class="jr"><svg class="jr-lines" aria-hidden="true"></svg>
+      <div class="jr-top"><button type="button" class="btn sm pri" id="jrPlay">▶ Walk through</button><span id="jrCap" class="xs mu"></span></div><div class="jr-h">Before the session</div><div class="jr-h">When the session starts</div><div class="jr-h">During the session</div>
+      <div class="jr-l s"><b>School admin</b><span>School interface</span></div>
+      <div class="jr-c"><div class="jx s" data-js="1"><i>1</i><span>Uploads student data on the SKAI portal</span></div><div class="jx s" data-js="2"><i>2</i><span>Adds teachers and maps them to SKAI missions</span></div><div class="jx s" data-js="3"><i>3</i><span>Plans the SKAI calendar and schedules missions</span></div></div>
+      <div class="jr-c jr-mid"><span class="jr-note">The timetable runs as scheduled</span></div>
+      <div class="jr-c"><div class="jx s" data-js="4"><i>4</i><span>Contacts the SKAI team for any concern or inventory ticket, at any time</span></div></div>
+      <div class="jr-l t"><b>Teacher</b><span>Teacher interface</span></div>
+      <div class="jr-c"><div class="jx t der" data-jd="t2"><i>↳</i><span>Mapped to their classes by the school</span></div></div>
+      <div class="jr-c"><div class="jx t" data-js="5"><i>5</i><span>Sees only the missions scheduled for them, at that date and time</span></div><div class="jx t" data-js="6"><i>6</i><span>Starts the session and manages the seating plan</span></div></div>
+      <div class="jr-c"><div class="jx t" data-js="7"><i>7</i><span>Gets nudges all through the class</span></div></div>
+      <div class="jr-l k"><b>Student</b><span>Lab tablet</span></div>
+      <div class="jr-c"><div class="jx k der" data-jd="k1"><i>↳</i><span>Login created from the school's student data</span></div></div>
+      <div class="jr-c"><div class="jx k" data-js="8"><i>8</i><span>Enters the lab and logs in on a tablet</span></div></div>
+      <div class="jr-c jr-route"><div class="jx k" data-js="9"><i>9</i><span><b>Solo digital mission</b>, on their own, with Swiftee</span></div><div class="jr-then">then</div><div class="jx k" data-js="10"><i>10</i><span><b>Group mission with 2 peers</b>, digital or with a kit, guided by Swiftee</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Arrows show who hands what to whom · every student does the solo mission before the group mission</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Curriculum design" data-code="S19" data-title="Domains and skills">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Curriculum design · Structure</div>
+  <h2 class="ttl">SKAI Missions are mapped to multiple national curricula and cover all relevant future skills</h2></div>
+  <div class="maps"><span class="lbl" style="margin:0">Curriculum mapped to</span><div class="mapc"><span class="badge c">✓</span><div><b>AI and Computational Thinking</b><span>CBSE's AI and CT curriculum</span></div></div><div class="mapc"><span class="badge c">✓</span><div><b>NCERT Kaushal Bodh</b><span>Pre-vocational skill education</span></div></div><div class="mapc"><span class="badge c">✓</span><div><b>CBSE Composite Skills Lab</b><span>Ready for the Aug 2027 mandate</span></div></div></div>
+  <div class="dgw"><div class="dg" id="dg"></div></div>
+  <div class="body" style="grid-template-columns:300px 1fr">
+    <div class="card deep" style="justify-content:space-between">
+      <div class="lbl">Structure</div>
+      <div class="grid g2" style="gap:8px 14px">
+        <div><div class="k" style="font-size:28px">10</div><div class="xs" style="color:#D6E0FA">grades, 1 to 10</div></div>
+        <div><div class="k" style="font-size:28px">16 + 8</div><div class="xs" style="color:#D6E0FA">units + teacher-led</div></div>
+        <div><div class="k" style="font-size:28px">40</div><div class="xs" style="color:#D6E0FA">missions per grade</div></div>
+        <div><div class="k" style="font-size:28px">400</div><div class="xs" style="color:#D6E0FA">missions across Grades 1–10</div></div>
+      </div>
+      <p class="xs" style="color:#D6E0FA">Per grade: 16 solo, 16 team, 8 teacher-led. Grades 1–2 and 10 in design.</p>
+    </div>
+    <div class="card" style="padding:12px 14px;justify-content:space-between">
+      <div class="lbl">The eight skills every child builds</div>
+      <div class="grid g4" style="gap:8px 12px" id="skills"></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src"></span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Curriculum design" data-code="S19b" data-title="National curricula">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Curriculum design · National curricula and guidelines</div>
+  <h2 class="ttl">The SKAI curriculum maps to the national curricula and guidelines every school now has to meet</h2></div>
+  <div class="body" style="grid-template-rows:1fr auto">
+    <div class="card cmap" id="cmap"></div>
+    <div class="banner"><b>For a school:</b><span>one curriculum, one lab and one period a week, mapped to every framework on this page.</span><span class="spacer"></span><span class="cm-key"><i></i>grades in design</span><span class="chip w">Hover a row for detail</span></div>
+  </div>
+  <div class="foot"><span class="src">Sources: NEP 2020 · NCF-SE 2023 · CBSE CT &amp; AI curriculum, Classes 3–8 (2026–27) · NCERT Kaushal Bodh, Classes 6–8 · CBSE Circular Skill-75/2024 · class-by-class coverage in the SKAI × CBSE CT &amp; AI and Kaushal Bodh mapping</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Curriculum design" data-code="S20" data-title="Learning cycle">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Curriculum design · How a mission works</div>
+  <h2 class="ttl">The learning journey of the student is based on Understanding, Making, Innovating and Reflecting</h2></div>
+  <div class="body" style="grid-template-columns:1.15fr 1fr">
+    <div class="card" style="padding:10px 14px;gap:8px"><svg id="cycle" viewBox="0 40 740 430" style="width:100%;flex:1;min-height:0" role="img" aria-label="Four-step learning cycle: research and understand, make, innovate, reflect"></svg><div class="cycf"><div><b>1 period</b><span>a week, per section</span></div><div><b>16 + 8</b><span>unit pairs + teacher-led, per grade</span></div><div><b>40 missions</b><span>a year, per child</span></div><div><b>4 steps</b><span>in every mission</span></div></div></div>
+    <div class="col" style="gap:10px">
+      <div class="card deep" style="gap:8px"><div class="lbl">How a unit flows</div>
+        <div class="hrow" style="gap:10px;align-items:stretch">
+          <div style="flex:1;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px"><b style="font-family:var(--fd)">1 · Digital-first, alone</b><p class="xs" style="color:#D6E0FA;margin-top:3px">Explore and understand the concept on screen</p></div>
+          <div style="display:grid;place-items:center;font-size:20px;color:#9FD8F2">→</div>
+          <div style="flex:1;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px"><b style="font-family:var(--fd)">2 · Maker, in a group</b><p class="xs" style="color:#D6E0FA;margin-top:3px">Build it hands-on as a team, using what they understood</p></div>
+        </div>
+        <p class="xs" style="color:#D6E0FA">Understanding always comes before building. That turns a build into learning, not assembly.</p>
+      </div>
+      <div class="card" style="flex:1;gap:8px"><div class="lbl">Four kinds of evidence every mission leaves</div>
+        <div class="grid g2 evg" style="gap:10px;flex:1;grid-template-rows:1fr 1fr">
+          <div class="ev"><b>Digital</b><span>Observed, selected, predicted, sequenced</span></div>
+          <div class="ev"><b>Kit</b><span>Made, tested, improved, physically</span></div>
+          <div class="ev"><b>Reflection</b><span>Explained the process and the transfer</span></div>
+          <div class="ev"><b>Facilitator</b><span>Confirmed collaboration, safety, communication</span></div>
+        </div>
+      </div>
+      <div class="card" style="flex-direction:row;align-items:center;gap:12px;background:var(--blueS);border-color:#C9D6F3;box-shadow:none"><span class="badge o">✓</span><p class="sm" style="color:var(--navy)"><b>All four complete = skill progress.</b> The Skills Passport turns it into something a parent can hold.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src"></span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Curriculum design" data-code="S21" data-title="Mission Map">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head" style="flex-direction:row;align-items:flex-end;gap:16px"><div style="display:flex;flex-direction:column;gap:5px"><div class="eb">Curriculum design · Product UI</div><h2 class="ttl">400 missions, one map: explore every grade</h2></div><span class="spacer"></span><span class="xs mu" style="padding-bottom:6px">40 missions per grade, Grades 1–10 · placeholders mark what is still in design</span><button class="btn sm" id="expand" type="button" style="margin-bottom:2px">Expand full screen</button></div>
+  <div class="embed-wrap" style="flex:1"><iframe id="mapFrame" title="SKAI Space Mission Map" data-src="mission-map.html"></iframe></div>
+  <div class="foot"><span class="src">Filter and search work inside the slide; expand for full screen</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Curriculum design" data-code="S22" data-title="Experience it">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Curriculum design · Experience it</div>
+  <h2 class="ttl">Every individual mission is paired with a group mission: click below to experience it</h2></div>
+  <div class="formula"><span>Missions suite</span><i>+</i><span>Classroom and school management interface</span><i>=</i><span class="fx">SKAI Space</span></div>
+  <div class="body" style="grid-template-columns:1fr 320px">
+    <div class="col" style="gap:10px">
+      <div class="card unit"><div class="uhead"><span class="chip">Entrepreneurship</span><b>Your Snack Brand</b><span class="xs mu">Build a brand alone, then launch it as a team</span></div>
+        <div class="upair"><div class="mtile"><div class="thumb"><img src="thumb-snack.jpg" alt="Your Snack Brand start screen"></div><div class="mt-b"><span class="mtag">Digital · individual</span><b>Your Snack Brand</b><a class="playbtn" href="https://your-snack-brand.vercel.app/" target="_blank" rel="noopener">Play ↗</a></div></div><div class="uarrow">→</div><div class="mtile"><div class="thumb"><img src="thumb-launch.jpg" alt="Launch Day team briefing screen"></div><div class="mt-b"><span class="mtag">Digital · group</span><b>Launch Day: Your Snack Brand</b><a class="playbtn" href="https://launch-day-snack-brand.vercel.app/" target="_blank" rel="noopener">Play ↗</a></div></div></div></div>
+      <div class="card unit"><div class="uhead"><span class="chip">Robotics</span><b>Weather Wise</b><span class="xs mu">Design a rain-sensing dryer on screen, then build the bot</span></div>
+        <div class="upair"><div class="mtile"><div class="thumb"><img src="thumb-clothes.jpg" alt="Save the Clothes title screen"></div><div class="mt-b"><span class="mtag">Digital · individual</span><b>Save the Clothes</b><a class="playbtn" href="https://savetheclothes.vercel.app" target="_blank" rel="noopener">Play ↗</a></div></div><div class="uarrow">→</div><div class="mtile"><div class="thumb"><img src="thumb-kit.jpg" alt="Weather Wise Bot kit building steps"></div><div class="mt-b"><span class="mtag k">Mission · group, with kit</span><b>Weather Wise Bot</b><span class="kitchip">Hands-on kit</span></div></div></div></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="card" style="flex:1;gap:8px"><div class="lbl">Classroom and school management interface</div>
+        <ul class="clean-list"><li>Cohort and timetable scheduler</li><li>Assign missions by grade</li><li>Live session view</li><li>Skill dashboard</li><li>Device and kit tickets</li><li>Reports for principals</li><li>Skills Passports for parents</li></ul>
+        <a class="openbtn" href="https://skai-admin-teacher-app.vercel.app/admin/students" target="_blank" rel="noopener">Open the interface ↗<span>admin and teacher app</span></a>
+      </div>
+</div>
+  </div>
+  <div class="foot"><span class="src">Click a mission to play it in a new tab · each unit pairs one solo mission with one group mission, digital or with a kit</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Operating model" data-code="S10" data-title="FAQs">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Operating model · FAQs</div>
+  <h2 class="ttl">Every question a school might ask about SKAI Space is answered below</h2></div>
+  <div class="fq-tabs" id="fqTabs" role="tablist" aria-label="FAQ categories"></div>
+  <div class="body" style="grid-template-rows:1fr auto">
+    <div class="fq-view"><div class="fq-track" id="fqTrack"></div></div>
+    <div class="hrow" style="justify-content:space-between">
+      <span class="xs mu" id="fqCount"></span>
+      <div class="hrow" style="gap:8px"><button class="btn sm" type="button" id="fqPrev" aria-label="Previous FAQs">← Previous</button><div class="fq-dots" id="fqDots"></div><button class="btn sm" type="button" id="fqNext" aria-label="Next FAQs">Next →</button></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Use the category tabs, or Previous and Next, to move through every question</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Operating model" data-code="S12" data-title="MOU to launch">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Operating model · MOU to launch</div>
+  <h2 class="ttl">SKAI Space handholds the school from Day 0: the lab is ready to launch in 30 days, and the first student walks in on Day 35</h2>
+  <div class="gt-legend"><span class="gl-t">Who drives each activity</span><span class="gl cg"><i></i>ConveGenius · CG Account Manager</span><span class="gl ch"><i></i>Chrysalis · Chrysalis POC</span><span class="gl sh"><i></i>Common · both teams with the school</span><span class="xs mu">Click a week for every step</span></div></div>
+  <div class="body" style="grid-template-rows:1fr auto">
+    <div class="card gt" style="padding:10px 14px;gap:0"><div class="gt-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="m30"></i><i class="m35"></i></div><div class="gt-row gt-head"><div class="gt-lab"></div><div class="gt-track"><button type="button" class="gt-wk" data-ph="0" style="grid-column:1"><b>Week 1</b><span>Day 0–7</span></button><button type="button" class="gt-wk" data-ph="1" style="grid-column:2"><b>Week 2</b><span>Day 8–14</span></button><button type="button" class="gt-wk" data-ph="2" style="grid-column:3"><b>Week 3</b><span>Day 15–21</span></button><button type="button" class="gt-wk" data-ph="3" style="grid-column:4"><b>Week 4</b><span>Day 22–28</span></button><button type="button" class="gt-wk" data-ph="4" style="grid-column:5 / 7"><b>Week 5</b><span>Day 29–35</span></button><button type="button" class="gt-wk w6" data-ph="5" style="grid-column:7"><b>Launch week</b><span>From Day 35</span></button><span class="gt-ms m0">◆ Day 0 · MOU signed</span><span class="gt-ms m30 big">◆ Day 30 · Lab ready to launch</span><span class="gt-ms m35 big">◆ Day 35 · First student walks in</span></div></div><div class="gt-row"><div class="gt-lab"><b>School</b></div><div class="gt-track"><div class="gb sh" style="grid-column:1">Signs the MOU; onboarding meeting</div><div class="gb cg" style="grid-column:2">Admin orientation; SKAI calendar received</div><div class="gb sh" style="grid-column:3">Community channel live; timetable finalised</div><div class="gb sh" style="grid-column:5">Confirms lab ready to launch</div><div class="gb cg" style="grid-column:7">Runs the timetable; tickets go to the CG AM</div></div></div><div class="gt-row"><div class="gt-lab"><b>Teachers</b></div><div class="gt-track"><div class="gb cg" style="grid-column:2">Weekly engagement collaterals start</div><div class="gb cg" style="grid-column:3">Training pre-reads sent</div><div class="gb cg" style="grid-column:4">Full training: a complete walkthrough of SKAI</div><div class="gb cg" style="grid-column:6">AMA session; post-reads</div><div class="gb cg" style="grid-column:7">Refresher; each runs 2 full classes</div></div></div><div class="gt-row"><div class="gt-lab"><b>Students</b></div><div class="gt-track"><div class="gb cg" style="grid-column:2">Final student list received</div><div class="gb cg" style="grid-column:3">Logins ready on the mission platform</div><div class="gb sh" style="grid-column:6">Logins tested for every student</div><div class="gb sh" style="grid-column:7">First students walk in; each completes a mission</div></div></div><div class="gt-row"><div class="gt-lab"><b>Parents</b></div><div class="gt-track"><div class="gb cg" style="grid-column:2">Engagement collaterals shared</div><div class="gb cg" style="grid-column:3">Collaterals continue</div><div class="gb sh" style="grid-column:7">Onboarded with the Skills Passport</div></div></div><div class="gt-row"><div class="gt-lab"><b>Lab set-up</b></div><div class="gt-track"><div class="gb ch" style="grid-column:1">Space confirmed and handed over</div><div class="gb cg" style="grid-column:2">Set-up work starts</div><div class="gb cg" style="grid-column:3">Wall work done; kits delivered</div><div class="gb cg" style="grid-column:4">Woodwork done, hardware in, set-up complete</div><div class="gb sh" style="grid-column:5">Full lab check; issues fixed</div><div class="gb cg" style="grid-column:7">Inventory checks; data flowing</div></div></div><div class="gt-div"><span>With the school every week</span></div><div class="gt-row drv"><div class="gt-lab"><b>CG Account Manager</b></div><div class="gt-track"><div class="gb cg" style="grid-column:1">Assigned; runs onboarding</div><div class="gb cg" style="grid-column:2">Runs the admin orientation</div><div class="gb cg" style="grid-column:3">Weekly vendor syncs; tracks kits</div><div class="gb cg" style="grid-column:4">Runs the teacher training</div><div class="gb cg" style="grid-column:5">Readiness check</div><div class="gb cg" style="grid-column:6">Teacher AMA; login tests</div><div class="gb cg" style="grid-column:7">On site daily; tickets on the ERP</div></div></div><div class="gt-row drv"><div class="gt-lab"><b>Chrysalis POC</b></div><div class="gt-track"><div class="gb ch" style="grid-column:1">Pitch, recce and MOU</div><div class="gb ch" style="grid-column:2 / 5">Paperwork with the school: PO and documents</div><div class="gb ch" style="grid-column:7">Owns relationship and payments</div></div></div></div>
+    <div class="banner"><span><b>Day 30:</b> lab ready to launch <span class="em">&nbsp;·&nbsp;</span> <b>Day 35:</b> the first students walk in <span class="em">&nbsp;·&nbsp;</span> <b>End of launch week:</b> every student has completed a mission, every teacher has run two classes</span></div>
+  </div>
+  <div class="foot"><span class="src">Days count from the MOU signing (Day 0) · steps follow the SKAI Lab Launch Tracker (33 steps over five weeks) · launch week is the first five school days from Day 35</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Operating model" data-code="S15" data-title="Engagement through the year">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Operating model · Engagement through the year</div>
+  <h2 class="ttl">CG and Chrysalis work closely all year and track two metrics: service quality and value perception</h2></div>
+  <div class="body" style="grid-template-rows:1fr auto">
+    <div class="grid g2">
+      <div class="card mpanel" style="padding:0 16px 8px;overflow:hidden">
+        <div class="mhero b"><span class="mh-n">Metric 1</span><b>Service quality</b><span>Are we delivering well, and is help fast?</span><span class="mh-big">01</span></div>
+        <div class="mrow"><div><b>Lab live on time</b><span>days late vs the committed launch</span></div><div class="hrow" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="qchip b">Set-up</span></div></div><div class="mrow"><div><b>Teacher confidence</b><span>1–5 self-rating after training</span></div><div class="hrow" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="qchip b">Every quarter</span></div></div><div class="mrow"><div><b>Lab actually used</b><span>sessions held vs timetabled</span></div><div class="hrow" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="qchip b">Monthly</span></div></div><div class="mrow"><div><b>Support responsiveness</b><span>% tickets resolved within SLA</span></div><div class="hrow" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="qchip b">Monthly</span></div></div><div class="mrow"><div><b>Equipment uptime</b><span>% devices and kits working</span></div><div class="hrow" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="qchip b">Monthly</span></div></div>
+      </div>
+      <div class="card mpanel" style="padding:0 16px 8px;overflow:hidden">
+        <div class="mhero o"><span class="mh-n">Metric 2</span><b>Value perception</b><span>Do principals, teachers and parents feel it's worth it?</span><span class="mh-big">02</span></div>
+        <div class="mrow"><div><b>Student engagement</b><span>missions completed vs plan</span></div><div class="hrow" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="qchip o">Monthly</span></div></div><div class="mrow"><div><b>Principal view</b><span>"How likely to renew?" 1–5</span></div><div class="hrow" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="qchip o">Q2</span><span class="qchip o">Q3</span></div></div><div class="mrow"><div><b>Teacher view</b><span>"Is the lab worth the period?" 1–5</span></div><div class="hrow" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="qchip o">Every quarter</span></div></div><div class="mrow"><div><b>Parent view</b><span>3-question pulse at the showcase</span></div><div class="hrow" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="qchip o">Q2</span><span class="qchip o">Q4</span></div></div><div class="mrow"><div><b>Renewal and referral</b><span>intent at Q3, decision at Q4</span></div><div class="hrow" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="qchip o">Q3</span><span class="qchip o">Q4</span></div></div>
+      </div>
+    </div>
+<div class="yr"><div class="yr-l"><b>All year, together</b><span>Weekly CG–Chrysalis sync · one shared tracker · dashboard reviewed together every month</span></div>
+      <div class="yr-c"><span class="badge o">L</span><div><b>Launch week</b><span>On site daily</span></div></div>
+      <div class="yr-c"><span class="badge c">Q1</span><div><b>Settle-in review</b><span>Weeks 4–6</span></div></div>
+      <div class="yr-c"><span class="badge c">Q2</span><div><b>Student showcase</b><span>Parent open day</span></div></div>
+      <div class="yr-c"><span class="badge c">Q3</span><div><b>Principal review</b><span>Usage report, refills</span></div></div>
+      <div class="yr-c"><span class="badge">Q4</span><div><b>Impact review</b><span>Year-end report</span></div></div></div>
+  </div>
+  <div class="foot"><span class="src">Data: Google Form pulses, ticket tracker, platform logs, lab attendance · one dashboard, reviewed together every month</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Operating model" data-code="S17" data-title="Governance">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Operating model · Governance</div>
+  <h2 class="ttl">Two partners, one school: ConveGenius runs the product, Chrysalis runs the relationship</h2></div>
+  <div class="body" style="grid-template-columns:1fr 300px">
+    <div class="gov">
+      <svg class="tri-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,20 19,78 81,78" fill="#EEF2FB" stroke="#5AA3DE" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+      <div class="gnode g-top"><div class="gname">School</div><p class="xs mu">Principal · lab POC · lab teachers</p><p class="sm">Runs the timetable, hosts the lab, raises tickets, pays quarterly</p></div>
+      <div class="gnode g-left"><div class="gname" style="color:var(--blue)">ConveGenius <span class="gwho">CG Account Manager (consultant)</span></div>
+        <ul class="list"><li><b>Product:</b> Mission platform, Swiftee, dashboard</li><li><b>Academics:</b> curriculum and missions</li><li><b>Set-up and training:</b> lab ready in 30 days, students in on Day 35</li><li><b>Support:</b> tickets, inventory, replacements</li><li><b>Data:</b> reports and Skills Passports</li></ul></div>
+      <div class="gnode g-right"><div class="gname" style="color:#B9480F">Chrysalis <span class="gwho">Chrysalis POC</span></div>
+        <ul class="list o"><li><b>First engagement:</b> pitch, recce, MOU</li><li><b>Finances:</b> billing and payments</li><li><b>Collections:</b> recovery and collection SLAs</li><li><b>Paperwork:</b> supports school and CG</li><li><b>Renewal:</b> relationship and referrals</li></ul></div>
+      <span class="elab e-l">Day-to-day support, on site and on call</span>
+      <span class="elab e-r">Relationship, MOU and payments</span>
+      <span class="elab e-b">Weekly sync · shared tracker · joint quarterly reviews</span>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="card" style="flex:1;justify-content:space-between"><div class="lbl">Escalation path</div>
+        <div class="hrow"><span class="badge">1</span><span class="sm"><b>School</b> raises it with the CG Account Manager</span></div>
+        <div class="hrow"><span class="badge">2</span><span class="sm"><b>CG Account Manager</b> resolves within SLA, or loops in the Chrysalis POC</span></div>
+        <div class="hrow"><span class="badge o">3</span><span class="sm"><b>Chrysalis POC</b> takes relationship, MOU and payment issues</span></div>
+        <div class="hrow"><span class="badge o">4</span><span class="sm"><b>Leads at both orgs</b> settle what's still open</span></div>
+      </div>
+      <div class="card t"><div class="lbl">CG Account Manager on the ground</div><p class="p">Weekly vendor syncs and 2+ school visits before launch · on site in launch week · a visit every quarter after</p></div>
+      <div class="card t"><div class="lbl">Shared</div><p class="p">The four numbers: capex recovery, collection, service quality, value perception</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">CG Account Manager costs are not yet in the capex recovery model</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Operating model" data-code="S18" data-title="Collections">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Operating model · Collections</div>
+  <h2 class="ttl">Getting paid on time: the collection playbook</h2></div>
+  <div class="note-top"><span class="badge o" style="width:22px;height:22px;font-size:12px">!</span><span><b>To be discussed with Chrysalis and populated.</b> Day counts below are a working proposal that matches Net 30 billing.</span></div>
+  <div class="body" style="grid-template-columns:1.6fr 1fr">
+    <div class="card cardb" style="padding:8px 12px"><table>
+      <thead><tr><th>Stage</th><th>Day</th><th>Action</th><th>Owner</th></tr></thead>
+      <tbody>
+        <tr><td><div class="hrow"><span class="badge">1</span><b>Invoice raised</b></div></td><td class="t">D0</td><td class="sm">Quarterly invoice with PO and MOU reference</td><td class="sm"><span class="fill">CG / Chrysalis</span></td></tr>
+        <tr><td><div class="hrow"><span class="badge">2</span><b>Reminder</b></div></td><td class="t">D+20</td><td class="sm">Friendly reminder, 10 days before due</td><td class="sm">CG Account Manager</td></tr>
+        <tr><td><div class="hrow"><span class="badge">3</span><b>Due date</b></div></td><td class="t">D+30</td><td class="sm">Payment due</td><td class="sm">Chrysalis POC</td></tr>
+        <tr><td><div class="hrow"><span class="badge o">4</span><b>Overdue</b></div></td><td class="t">D+37</td><td class="sm">Call with the principal or school admin</td><td class="sm">Chrysalis POC</td></tr>
+        <tr><td><div class="hrow"><span class="badge o">5</span><b>Formal notice</b></div></td><td class="t">D+60</td><td class="sm">Written notice under the MOU; next step agreed jointly</td><td class="sm">Chrysalis POC, with leads at both orgs</td></tr>
+      </tbody></table></div>
+    <div class="col">
+      <div class="card deep" style="flex:1;gap:8px"><div class="lbl">Why it matters · months to pay back a lab</div>
+        <div class="cbars"><div class="cb"><span>100%</span><i><em style="width:80.0%"></em></i><b>18 mo</b></div><div class="cb"><span>95%</span><i><em style="width:84.2%"></em></i><b>18.9 mo</b></div><div class="cb hi"><span>90%</span><i><em style="width:88.9%"></em></i><b>20 mo</b></div><div class="cb"><span>85%</span><i><em style="width:94.1%"></em></i><b>21.2 mo</b></div><div class="cb"><span>80%</span><i><em style="width:100.0%"></em></i><b>22.5 mo</b></div></div>
+        <p class="xs" style="color:#D6E0FA">Collection rate on the left. Every 5 points not collected adds about a month.</p></div>
+      <div class="card" style="justify-content:center"><div class="lbl">Target collection rate</div><div><span class="fill" style="font-size:22px;min-width:90px">__ %</span></div><p class="xs mu">Set together as the first 20 schools run.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Days counted from the invoice date · the Chrysalis POC owns collections</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Market positioning" data-code="M1" data-title="Market map">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Market positioning · Market map</div>
+  <h2 class="ttl">Most providers sell a room. SKAI Space is one of three that also runs it</h2>
+  <p class="sub">13 CSL providers and SKAI Space, scored on what each one advertises. Dotted lines mark the market average.</p></div>
+  <div class="body" style="grid-template-columns:1fr 330px">
+    <div class="card" style="padding:10px 12px;position:relative"><svg id="quad" viewBox="0 0 860 520" style="width:100%;height:100%" role="img" aria-label="Scatter of 13 CSL providers and SKAI Space: CBSE readiness against how much of the lab they run"></svg></div>
+    <div class="col" style="gap:8px">
+      <div class="lbl" style="color:#B9480F">Our moats</div>
+      <div class="moat"><span class="badge o">1</span><div><b>Nominal upfront fee for the school</b><span>We fund the lab; competitors charge ₹1.8L to ₹15L before day one</span></div></div>
+      <div class="moat"><span class="badge o">2</span><div><b>Skills-first, mapped to CBSE</b><span>AI and CT, Kaushal Bodh and the Composite Skills Lab in one curriculum</span></div></div>
+      <div class="moat"><span class="badge o">3</span><div><b>Evidence-linked Skills Passport</b><span>No other provider turns missions into proof parents can hold</span></div></div>
+      <div class="moat"><span class="badge o">4</span><div><b>Swiftee, mission-aware AI</b><span>An AI companion inside every mission; no competitor has one</span></div></div>
+      <div class="moat"><span class="badge o">5</span><div><b>Product plus reach</b><span>ConveGenius tech at state scale, with Chrysalis's school relationships</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Across: 7 CBSE-readiness features · Up: 9 features showing how much of the lab the provider runs · hover a point to see which</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Market positioning" data-code="M2" data-title="Competitor teardown">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Market positioning · Competitor teardown</div>
+  <h2 class="ttl">SKAI Space against 13 CSL providers: ahead on evidence and AI guidance, three gaps to close</h2></div>
+  <div class="body" style="grid-template-rows:1fr auto">
+    <div class="card" style="padding:4px 10px"><div class="tw"><table class="td" id="tear"></table></div></div>
+    <div class="lagbox"><div class="lbl" style="color:#B9480F;white-space:nowrap">Where SKAI Space lags the leaders today</div><div class="lags" id="lags"></div></div>
+  </div>
+  <div class="foot"><span class="src"><span class="hb-key"></span> share of features advertised · overall score counts all 27 onboarding, value and positioning features · ✓ offered · — not offered · ? not assessed · prices excl. GST · grades as each provider advertises, Nov 2026; hover a bar for detail</span><span class="pg"></span></div>
+</section>
+
+<section class="slide" data-sec="Market positioning" data-code="M3" data-title="White space and price">
+  <img class="logo" src="logo.png" alt="SKAI Space">
+  <div class="head"><div class="eb">Market positioning · Buffer <span class="tag-int">Internal · buffer slide</span></div>
+  <h2 class="ttl">Crowded on the basics, open on evidence and upfront cost</h2>
+  <p class="sub">How many of the 13 providers advertise each promise, and what a school pays before day one.</p></div>
+  <div class="body" style="grid-template-columns:1.25fr 1fr">
+    <div class="card" style="padding:12px 14px">
+      <div class="lbl" style="display:flex;justify-content:space-between"><span>Providers advertising each promise (of 13)</span><span>SKAI Space</span></div>
+      <div id="ws" class="ws"></div>
+      <div class="hrow xs mu" style="gap:14px;margin-top:2px"><span><i class="sw0" style="background:#9AA6C2"></i>Table stakes (11+)</span><span><i class="sw0" style="background:var(--blue)"></i>Contested (5–10)</span><span><i class="sw0" style="background:var(--orange)"></i>White space (0–4)</span></div>
+    </div>
+    <div class="col">
+      <div class="card" style="flex:1;padding:12px 14px">
+        <div class="lbl">Upfront price to the school · published packages</div>
+        <svg id="price" viewBox="0 0 470 300" style="width:100%;height:auto" role="img" aria-label="Upfront price ranges of Grobots, STEMbotix, Robocraze and SKAI Space"></svg>
+      </div>
+      <div class="banner" style="flex-direction:column;align-items:flex-start;gap:4px"><b>The SKAI Space play</b><span style="font-size:12.5px;color:#E2E9FB">Only a nominal upfront fee for the school, plus the only evidence-linked Skills Passport and mission-aware AI guidance in the set. The gaps to close: managed-educator option and accreditation.</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Internal buffer slide, use only if asked · competitor packages add annual consumables (about ₹25K–₹90K) and, for managed options, educator costs</span><span class="pg"></span></div>
+</section>
+
+</div>
+  </div>
+  <div class="bar bot">
+    <button class="btn" id="prev" type="button">← Back</button>
+    <span class="count" id="count">Cover</span>
+    <span class="spacer"></span>
+    <button class="btn sm" id="fsBtn" type="button">Present</button>
+    <button class="btn pri" id="next" type="button">Next →</button>
+  </div>
+</div>
+
+<div class="modal pd" id="pdModal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+  <div class="pd-top"><div><div class="eb" id="pdEb"></div><h3 id="pdTitle"></h3><div class="tag" id="pdTag"></div></div><button class="btn sm" type="button" id="pdClose">Close</button></div>
+  <div class="pd-main"><div class="pd-vis" id="pdVis"></div><div class="pd-txt" id="pdTxt"></div></div>
+  <div class="pd-nav"><button class="btn sm" type="button" id="pdPrev">← Previous</button><div class="pd-dots" id="pdDots"></div><button class="btn sm pri" type="button" id="pdNext">Next →</button></div>
+</div></div>
+<div class="modal" id="phModal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="phTitle"><div class="hrow" style="justify-content:space-between;margin-bottom:10px"><div><div class="eb" id="phWin"></div><h3 class="h3" id="phTitle" style="font-size:20px"></h3></div><button class="btn sm" type="button" id="phClose">Close</button></div><table><thead><tr><th>#</th><th>Step</th><th>Owner</th><th>Window</th></tr></thead><tbody id="phBody"></tbody></table></div></div>
+<div class="overlay" id="overlay" hidden>
+  <div class="bar"><div class="brand"><img src="logo.png" alt=""><span>Mission Map</span></div><span class="spacer"></span><button class="btn sm" id="closeOv" type="button">Close</button></div>
+  <iframe id="ovFrame" title="SKAI Space Mission Map, full screen"></iframe>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+
+/* MOU to launch: the SKAI Lab Launch Tracker, five weeks plus launch week. Lab ready on Day 30, first student on Day 35 */
+var PH=[{"n": "Week 1 · Day 0–7", "w": "Kick-off and lab handover"}, {"n": "Week 2 · Day 8–14", "w": "Orientation and student data"}, {"n": "Week 3 · Day 15–21", "w": "Logins, timetable and kits"}, {"n": "Week 4 · Day 22–28", "w": "Lab build and teacher training"}, {"n": "Week 5 · Day 29–35", "w": "Lab ready on Day 30 · first student on Day 35"}, {"n": "Launch week · from Day 35", "w": "First five school days"}];
+var CK=[[0, "Sign the MOU with the school management", "ch", "Day 0"], [0, "Assign a SKAI account manager to the school", "cg", "Day 0–3"], [0, "Onboarding meeting: account manager with the school management", "cg", "Day 0–3"], [0, "Share welcome material with the school", "cg", "Day 0–3"], [0, "Confirm the lab space is ready for set-up", "ch", "Day 4–7"], [0, "Schedule the orientation session with the school admin", "ch", "Day 4–7"], [0, "Create a WhatsApp group with the school team", "cg", "Day 4–7"], [0, "Hand the lab space over to the SKAI set-up team", "ch", "Day 4–7"], [1, "Start weekly teacher engagement collaterals: articles, posts, infographics, polls and videos", "cg", "Day 8–11"], [1, "Run the orientation session for the school admin", "cg", "Day 12–14"], [1, "Receive the final student list from the school", "cg", "Day 12–14"], [1, "Send the SKAI calendar to the school", "cg", "Day 12–14"], [1, "Share parent engagement collaterals", "cg", "Day 12–14"], [1, "Continue lab set-up work", "cg", "Day 8–14"], [2, "Take the school community channel live", "cg", "Day 15–18"], [2, "Complete wall work in the lab", "cg", "Day 15–18"], [2, "Send teacher training pre-reads", "cg", "Day 15–18"], [2, "Make student logins ready on the mission platform", "cg", "Day 19–21"], [2, "Keep sharing parent engagement collaterals", "cg", "Day 19–21"], [2, "Finalise the SKAI timetable with the school", "sh", "Day 19–21"], [2, "Deliver kits to the school", "cg", "Day 19–21"], [3, "Complete woodwork in the lab", "cg", "Day 22–25"], [3, "Deliver hardware to the school", "cg", "Day 22–25"], [3, "Keep sharing teacher engagement collaterals", "cg", "Day 22–25"], [3, "Complete set-up inside the lab", "cg", "Day 22–25"], [3, "Teacher training: a complete walkthrough of SKAI", "cg", "Day 26–28"], [3, "Share the teacher feedback form after the training", "cg", "Day 26–28"], [4, "Full lab check: safety, kits, hardware, software and lighting", "sh", "Day 29–30"], [4, "Fix every issue found in the lab check", "cg", "Day 29–30"], [4, "Confirm the lab is ready to launch", "sh", "Day 30"], [4, "AMA session for teachers", "cg", "Day 31–33"], [4, "Share post-reads; keep the feedback form open", "cg", "Day 31–33"], [4, "Test Swiftee and PAL logins for every student and teacher", "sh", "Day 31–34"], [5, "The first students walk into the lab", "sh", "Day 35"], [5, "Student orientation; every student logs in", "sh", "School day 1–2"], [5, "Every student in every grade completes one mission", "sh", "School day 1–5"], [5, "Teacher refresher; each teacher runs at least 2 end-to-end classes", "cg", "School day 1–5"], [5, "CG Account Manager on site: daily check-in to resolve queries", "cg", "School day 1–5"], [5, "Login, mission and Swiftee data stored on the backend", "cg", "School day 1–5"], [5, "School escalates to the CG Account Manager; tickets raised on the ERP", "cg", "School day 1–5"], [5, "Parents onboarded with Skills Passport collaterals", "sh", "School day 3–5"]];
+var ON={ch:['Chrysalis','o-ch'],cg:['CG','o-cg'],sh:['Shared','o-sh']};
+function win(p){return p.w}
+
+/* learning cycle diagram */
+(function(){var cx=360,cy=250,r=172,o='';
+  var C=[['1','Research & Understand','Meet a real situation and','ask the right questions.','#2D55B5'],['2','Make','Build something real with','hands and mind; test it.','#33B5E0'],['3','Innovate','Push past the first solution:','improve and adapt it.','#F46E36'],['4','Reflect','Name what worked and why,','so the skill transfers.','#5E4FA6']];
+  function pt(a,rr){return [cx+rr*Math.cos(a),cy+rr*Math.sin(a)]}
+  C.forEach(function(c,i){var a0=-Math.PI/2+i*Math.PI/2+0.1,a1=a0+Math.PI/2-0.2,p0=pt(a0,r),p1=pt(a1,r);
+    o+='<path d="M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+r+' '+r+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'" fill="none" stroke="'+c[4]+'" stroke-width="22"/>';
+    var t1=pt(a1,r-17),t2=pt(a1,r+17),tip=pt(a1+0.13,r);o+='<path d="M'+t1[0].toFixed(1)+' '+t1[1].toFixed(1)+' L'+tip[0].toFixed(1)+' '+tip[1].toFixed(1)+' L'+t2[0].toFixed(1)+' '+t2[1].toFixed(1)+' Z" fill="'+c[4]+'"/>';
+    var mid=(a0+a1)/2,m=pt(mid,r);o+='<circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="18" fill="#fff" stroke="'+c[4]+'" stroke-width="3"/><text x="'+m[0].toFixed(1)+'" y="'+(m[1]+6).toFixed(1)+'" text-anchor="middle" style="font-family:var(--fd);font-weight:800;font-size:17px;fill:'+c[4]+'">'+c[0]+'</text>';
+    var q=pt(mid,r+42),right=Math.cos(mid)>0,anc=right?'start':'end',lx=q[0]+(right?4:-4),ly=q[1]+(Math.sin(mid)>0?16:-34);
+    o+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+anc+'" style="font-family:var(--fd);font-weight:800;font-size:18px;fill:'+c[4]+'">'+c[1]+'</text>'+
+       '<text x="'+lx.toFixed(1)+'" y="'+(ly+20).toFixed(1)+'" text-anchor="'+anc+'" style="font-size:13.5px;fill:#5B6380">'+c[2]+'</text>'+
+       '<text x="'+lx.toFixed(1)+'" y="'+(ly+37).toFixed(1)+'" text-anchor="'+anc+'" style="font-size:13.5px;fill:#5B6380">'+c[3]+'</text>'});
+  o+='<circle cx="'+cx+'" cy="'+cy+'" r="112" fill="#EEF2FB"/><text x="'+cx+'" y="'+(cy-10)+'" text-anchor="middle" style="font-family:var(--fd);font-weight:800;font-size:21px;fill:#232B57">Every mission</text><text x="'+cx+'" y="'+(cy+14)+'" text-anchor="middle" style="font-size:13.5px;fill:#5B6380">The skill repeats,</text><text x="'+cx+'" y="'+(cy+32)+'" text-anchor="middle" style="font-size:13.5px;fill:#5B6380">the domain changes</text>';
+  $('cycle').innerHTML=o})();
+/* FAQ slider */
+(function(){var A=null;
+var FQ=[["General · Lab design", [["What exactly is SKAI Space?", "A future-skills space inside your school. Students learn AI, robotics, electronics and more through hands-on missions, guided by Swiftee, the AI companion."], ["How is it different from a robotics or STEM lab?", "The skill is the point, not the kit. Domains are carriers; every mission builds one of eight skills and leaves evidence parents can see."], ["Which grades is it for?", "Grades 1 to 10. Missions grow with age: guided missions for younger students, open-ended challenges for older ones."], ["Which domains and skills does it cover?", "Six carrier domains (AI and data, design, electronics, entrepreneurship, robotics, structures) and eight transferable skills."], ["Does it meet the CBSE Composite Skills Lab requirement?", "Yes. It is built for the Composite Skills Lab and mapped to Kaushal Bodh and AI and Computational Thinking."], ["What does the lab include?", "20 tablets with keyboards and headphones, STEM kits, furniture and branding, a TV panel, storage, Skills Passports and device management."], ["How is it priced?", "₹2,500 per student per year, excl. GST, billed every quarter. The school pays a nominal one-time fee upfront; SKAI Space funds the rest of the lab."], ["How long is the commitment?", "A 3-year MOU."], ["What happens after year 3?", "The school owns the hardware, and the programme keeps running at the same ₹2,500 per student per year, billed quarterly."], ["How much space does the lab need?", "A minimum of 650 sq ft, with a working internet connection."], ["Can we use our existing computer lab?", "Not for now: the lab offering includes the tablet hardware. The space of a computer lab can be used for SKAI Space, though."]]], ["Pre-launch", [["How long does set-up take?", "30 days from the signed MOU to a launch-ready lab. The first students walk in on Day 35, followed by a hand-held launch week."], ["What does the school need to provide?", "A room, working internet, one lab POC (not a teacher), timetable slots and student details for the registry."], ["Who from the school needs to be involved?", "The principal, a lab POC and the teachers who will run the lab."], ["Do we need to change our timetable?", "No. One period a week per section, inside your regular timetable."], ["When is teacher training, and how long is it?", "Pre-reads in week 3, a full training (a complete walkthrough of SKAI) in week 4, an AMA session in week 5, then a refresher in launch week."], ["Who installs the furniture, devices and kits?", "ConveGenius and its vendors handle set-up end to end."], ["What student data do we share?", "A student registry in our Excel template, processed under India's DPDP Act."], ["How do we tell parents about the lab?", "You get ready-made collaterals and a Skills Passport explainer to send to parents."], ["Is there a launch event?", "An optional mini launch in the school, planned together."], ["What internet connection do we need?", "A working 4G or 5G internet connection."], ["Can we see a demo before signing?", "Yes. Demo missions can be accessed before signing."]]], ["Inventory management", [["How will the school replace damaged materials?", "Raise it with the CG Account Manager; a ticket is raised and resolved within the replacement SLA."], ["What if a device stops working?", "The CG Account Manager logs a ticket and the device is repaired or swapped within the SLA."], ["How are kits and consumables refilled?", "Every year at the Q3 principal review; extra refills go through the CG Account Manager."], ["How are devices kept updated and secure?", "Device management licences let ConveGenius push updates and new missions remotely."], ["Who keeps the inventory safe day to day?", "The school and the lab coordinator."], ["What if kits are lost or stolen?", "Kits can be replaced under the replacement SLAs and timelines."], ["Who owns the hardware during the MOU?", "SKAI Space owns the hardware for the first 3 years. The school owns it from year 4 onwards."], ["How fast are replacements made?", "Kits are replaced within 1 to 2 weeks, depending on the type of replacement request."]]], ["Classroom management · Teachers", [["Who runs the sessions?", "Your teachers, after the pre-launch training and AMA. Swiftee guides students, so teachers facilitate rather than lecture."], ["Do teachers need to know robotics or AI?", "No. Swiftee and a step-by-step teacher playbook carry the subject."], ["How will the teacher run the classroom?", "With the teacher interface provided, which also manages the student seating plan."], ["How do teachers schedule missions?", "On the classroom interface: pick the grade, assign missions and see the timetable."], ["What does Swiftee do in class?", "Gives hints, checks reasoning and nudges reflection for every student."], ["How do teachers see student progress?", "The skill dashboard shows missions completed and skill growth by student and class."], ["What support do teachers get during the year?", "Regular check-ins from the CG Account Manager and refresher training when needed."], ["What if a lab teacher leaves?", "The CG Account Manager arranges training for the new teacher; Swiftee keeps sessions on track meanwhile."], ["How long is a session, and how many students can join?", "Up to 45 minutes, for up to 30 students. With more than 30, the class is split into two cohorts that run separately."], ["Is there a plan for every session?", "Yes. Each session can be planned, and its mission is decided in advance."]]], ["School management · School admin", [["How do we run the lab as a school?", "With the school interface: plan calendars, run timetables, upload student data, see the signals dashboard and school-level summary metrics."], ["Who do we contact for help?", "Your CG Account Manager, in person and on call through the year."], ["How do we raise a ticket or escalate?", "Tell the CG Account Manager; tickets are logged on the ERP and tracked to the SLA."], ["How do we see that students are progressing?", "A dashboard, a usage report each term and a year-end impact report."], ["How do parents see their child's progress?", "Through the QR-linked Skills Passport, and at the student showcase every Q2."], ["How does billing work?", "Quarterly invoices, billed in advance, as agreed in the MOU."], ["Who handles the MOU and payments?", "The Chrysalis POC."], ["How is student data kept safe?", "It is processed under India's DPDP Act; ConveGenius owns data handling and support."]]]];
+var cat=0,page=0,PER=6;
+function render(){var items=FQ[cat][1],pages=Math.ceil(items.length/PER),h='';
+  for(var pi=0;pi<pages;pi++){h+='<div class="fq-page">'+items.slice(pi*PER,pi*PER+PER).map(function(q,k){var n=pi*PER+k+1;
+    return '<div class="fq-card'+(q[1]?'':' new')+'"><span class="n">Q'+n+'</span><div class="q">'+esc(q[0])+'</div><div class="a">'+(q[1]?esc(q[1]):'Answer coming')+'</div></div>'}).join('')+'</div>'}
+  $('fqTrack').innerHTML=h;page=Math.min(page,pages-1);move();
+  $('fqTabs').innerHTML=FQ.map(function(c,i){return '<button type="button" role="tab" aria-selected="'+(i===cat)+'" class="fq-tab'+(i===cat?' on':'')+'" data-fq="'+i+'">'+esc(c[0])+'<b>'+c[1].length+'</b></button>'}).join('');
+  var tot=FQ.reduce(function(a,c){return a+c[1].length},0),ans=FQ.reduce(function(a,c){return a+c[1].filter(function(q){return q[1]}).length},0);
+  $('fqCount').textContent=tot+' questions across 5 categories'+(tot>ans?' · '+(tot-ans)+' answers coming':'')}
+function move(){var pages=$('fqTrack').children.length;$('fqTrack').style.transform='translateX(-'+(page*100)+'%)';
+  $('fqDots').innerHTML=Array.apply(null,Array(pages)).map(function(_,i){return '<button type="button" aria-label="Page '+(i+1)+'" class="'+(i===page?'on':'')+'" data-fqp="'+i+'"></button>'}).join('');
+  $('fqPrev').disabled=page===0&&cat===0;$('fqNext').disabled=page===pages-1&&cat===FQ.length-1}
+$('fqPrev').onclick=function(){if(page>0){page--;move()}else if(cat>0){cat--;page=99;render()}};
+$('fqNext').onclick=function(){if(page<$('fqTrack').children.length-1){page++;move()}else if(cat<FQ.length-1){cat++;page=0;render()}};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-fq]');if(t){cat=+t.dataset.fq;page=0;render()}var d=e.target.closest('[data-fqp]');if(d){page=+d.dataset.fqp;move()}});
+render()})();
+
+/* session slide: connectors between the school, the teacher and the students */
+function drawJr(){var jr=document.querySelector('.slide.on .jr');if(!jr)return;var svg=jr.querySelector('.jr-lines');
+  if(document.getElementById('app').classList.contains('reflow')){svg.innerHTML='';return}
+  function box(el){var x=0,y=0,e=el;while(e&&e!==jr){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return {x:x,y:y,w:el.offsetWidth,h:el.offsetHeight}}
+  var q=function(sel){return jr.querySelector(sel)},W=jr.offsetWidth,H=jr.offsetHeight,o='',COL={s:'#2D55B5',t:'#1E9CC8'};
+  o+='<defs>'+['s','t'].map(function(k){return '<marker id="jm'+k+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="'+COL[k]+'"/></marker>'}).join('')+'</defs>';
+  function lab(x,y,t,k){var w=t.length*6.1+16;return '<rect x="'+(x-w/2)+'" y="'+(y-10)+'" width="'+w+'" height="20" rx="10" fill="#fff" stroke="'+COL[k]+'" stroke-width="1.3"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="font-size:11px;font-weight:600;fill:'+COL[k]+'">'+t+'</text>'}
+  function path(d,k){return '<path d="'+d+'" fill="none" stroke="'+COL[k]+'" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#jm'+k+')"/>'}
+  var a,b;
+  /* school step to the teacher and student boxes below it: square elbows in the gutter, one lane each */
+  [['[data-js="2"]','[data-jd="t2"]',9],['[data-js="1"]','[data-jd="k1"]',19]].forEach(function(c){a=box(q(c[0]));b=box(q(c[1]));var xg=a.x-c[2],ya=a.y+a.h/2,yb=b.y+b.h/2;
+    o+=path('M'+a.x+' '+ya+' H'+xg+' V'+yb+' H'+(b.x-2),'s')});
+  /* the schedule reaches the teacher */
+  a=box(q('[data-js="3"]'));b=box(q('[data-js="5"]'));var x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x-2,y2=b.y+b.h/2,xm=(x1+x2)/2;
+  o+=path('M'+x1+' '+y1+' H'+xm+' V'+y2+' H'+x2,'s');o+=lab(xm,(y1+y2)/2,'schedule','s');
+  /* teacher to students, straight down */
+  [['[data-js="6"]','[data-js="8"]','starts the session'],['[data-js="7"]','[data-js="9"]','guides with nudges']].forEach(function(c){a=box(q(c[0]));b=box(q(c[1]));var xa=a.x+a.w/2,ya=a.y+a.h,yb=b.y-2;
+    o+=path('M'+xa+' '+ya+' V'+yb,'t');o+=lab(xa,(ya+yb)/2,c[2],'t')});
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=o}
+document.addEventListener('slide:on',drawJr);window.addEventListener('resize',drawJr);
+/* room: legend flies the 3D camera */
+document.addEventListener('click',function(e){var f=document.getElementById('room3dFrame');if(!f||!f.contentWindow)return;
+  var d=e.target.closest('[data-rd]');if(d){e.stopPropagation();f.contentWindow.postMessage({design:d.dataset.rd,hl:4},'*');return}
+  var z=e.target.closest('[data-rv]');if(z){f.contentWindow.postMessage({view:z.dataset.rv,hl:+z.dataset.hl},'*');
+    [].forEach.call(document.querySelectorAll('.zi'),function(b){b.classList.toggle('on',b===z)})}});
+
+/* room zones and session walk-through */
+(function(){function zon(z){[].forEach.call(document.querySelectorAll('[data-z]'),function(e){e.classList.toggle('on',e.dataset.z===z)})}
+  document.addEventListener('mouseover',function(e){var t=e.target.closest('[data-z]');if(t)zon(t.dataset.z)});
+  document.addEventListener('focusin',function(e){var t=e.target.closest('[data-z]');if(t)zon(t.dataset.z)});
+  document.addEventListener('click',function(e){var t=e.target.closest('[data-z]');if(t)zon(t.dataset.z)});
+  var tm=null,k=0,N=10;
+  function hi(n){[].forEach.call(document.querySelectorAll('.jx[data-js]'),function(e){e.classList.toggle('on',+e.dataset.js===n);e.classList.toggle('dim',n>0&&+e.dataset.js!==n)});
+    var el=document.querySelector('.jx[data-js="'+n+'"]');$('jrCap').textContent=n?'Step '+n+' of '+N:''}
+  function stop(){if(tm){clearInterval(tm);tm=null}$('jrPlay').textContent='▶ Walk through'}
+  $('jrPlay').onclick=function(){if(tm){stop();hi(0);return}k=1;hi(k);$('jrPlay').textContent='■ Stop';tm=setInterval(function(){k++;if(k>N){stop();hi(0);return}hi(k)},1700)};
+})();
+
+/* slide 19 */
+var DOM=[["AI & Data","#5E4FA6",["Data as training","Classification","Patterns & prediction","The model & the real world","Bias in, bias out","Confidence, uncertainty & human in the loop","AI failure modes"]],
+["Design & Innovation","#F46E36",["User observation","Problem definition","Divergent ideation","Prototyping as thinking","User testing with real users","Trade-offs & design constraints","Design for inclusion"]],
+["Electronics","#2D55B5",["Complete circuits","Components & their function","Series & parallel circuits","Sensing","Control & switching","Electromagnetic effects","Power & efficiency"]],
+["Entrepreneurship","#E0A21B",["Name it, own it, share it","What makes yours different?","Who is this really for?","Rapid prototyping for the market","Pitching","Viability","Social entrepreneurship"]],
+["Robotics","#33B5E0",["Mechanism & motion","Sequenced movement","Sensing & feedback","Autonomous behaviour","Torque, gear ratios & servo precision","Multi-component robotic systems","Robotic systems design"]],
+["Structures & Mechanical","#1E8A7E",["Load and stability","Mechanisms","Material properties & selection","Tension and compression","Joints & connection design","Dynamic loading & vibration","Structural optimisation"]]];
+var g='<div class="hd">Domain</div>'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<div class="hd">Grade '+n+'</div>'}).join('');
+var TBD='<div class="cc tbd">To be designed</div>';
+DOM.forEach(function(d){g+='<div class="dm" style="--c:'+d[1]+'">'+esc(d[0])+'</div>'+TBD+TBD+d[2].map(function(c){return '<div class="cc">'+esc(c)+'</div>'}).join('')+TBD});
+$('dg').innerHTML=g;
+var SK=[["Computational thinking","Seeing a problem from multiple angles"],["Reasoning","Deductive, inductive, analytical"],["Logical thinking","Structure, sequence, cause and consequence"],["Communication","Explaining, persuading, defending an idea"],["Empathy","Understanding people and context"],["Understanding","Genuine comprehension, not recall"],["Judgment","Is it worth doing, true, and good?"],["Self-direction & agency","Setting your own roadmap; starting unasked"]];
+$('skills').innerHTML=SK.map(function(s,i){return '<div class="hrow" style="align-items:flex-start;gap:8px"><span class="badge'+(i>3?' c':'')+'" style="width:24px;height:24px;font-size:11.5px">'+(i+1)+'</span><div><b class="sm" style="color:var(--navy);display:block;line-height:1.25">'+esc(s[0])+'</b><span class="xs mu">'+esc(s[1])+'</span></div></div>'}).join('');
+
+/* curriculum mapping: national curricula and guidelines, grade by grade */
+var FW=[{"t": "Our curriculum", "n": "SKAI Space missions", "by": "40 missions a grade, 4 steps each", "c": "#F46E36", "lo": 1, "hi": 10, "dz": [1, 2, 10], "us": 1, "a": "16 solo, 16 team and 8 teacher-led missions in every grade", "m": "Grades 3–9 live, 1–2 and 10 in design; every mission adds evidence to the Skills Passport", "tip": "<b>SKAI Space</b><br>One curriculum across Grades 1–10, mapped against every framework below"}, {"t": "National policy", "n": "NEP 2020", "by": "Ministry of Education", "c": "#223D87", "lo": 1, "hi": 10, "more": "→12", "a": "Experiential, competency-based learning; vocational exposure and coding from Grade 6", "m": "Every mission is hands-on: understand, make, innovate, reflect, and it leaves evidence of the skill", "tip": "<b>NEP 2020</b><br>Covers every school stage; asks for experiential, competency-based learning, with vocational exposure and coding from the middle stage"}, {"t": "Curriculum framework", "n": "NCF-SE 2023", "by": "NCERT · vocational education", "c": "#2D55B5", "lo": 6, "hi": 8, "a": "Vocational education in Grades 6–8 through three forms of work", "m": "Missions cover two of the three: machines and materials, and human services (design, entrepreneurship)", "tip": "<b>NCF-SE 2023</b><br>Three forms of work in Grades 6–8: work with life forms, with machines and materials, and in human services"}, {"t": "CBSE curriculum", "n": "CT &amp; AI curriculum", "by": "CBSE · from 2026–27", "c": "#1E9CC8", "lo": 3, "hi": 8, "a": "Computational thinking from Class 3; AI concepts and ethics in Classes 6–8", "m": "CT strands and AI outcomes built into missions; AI ethics (bias, human in the loop) in Grades 7–8", "tip": "<b>CBSE CT &amp; AI</b><br>About 50 hours a year in Classes 3–5 and 100 in Classes 6–8: four CT strands first, then AI concepts, outcomes and ethics"}, {"t": "NCERT curriculum", "n": "Kaushal Bodh", "by": "NCERT · pre-vocational education", "c": "#1E8A7E", "lo": 6, "hi": 8, "a": "Three projects a year, one per form of work, assessed with a portfolio", "m": "Ready projects for machines and materials in Grades 6–8; the Skills Passport works as the portfolio", "tip": "<b>Kaushal Bodh</b><br>Three projects a year in Classes 6–8. Assessed through a written test, viva, portfolio, teacher observation and activity book"}, {"t": "Lab mandate", "n": "Composite Skill Lab", "by": "CBSE Circular Skill-75/2024", "c": "#5E4FA6", "lo": 6, "hi": 10, "more": "→12", "a": "A multi-skill lab for Classes 6–12, in every CBSE school by 22 Aug 2027", "m": "The SKAI room is the lab: 650 sq ft, multi-domain kits, tablets and a timetabled skill period", "tip": "<b>Composite Skill Lab</b><br>One 600 sq ft lab for Classes 6–12, or two 400 sq ft labs. Required for new affiliation; existing schools by 22 Aug 2027"}];
+(function(){var h='<div class="cm-r cm-h"><span>Framework</span><div class="cm-ticks">'+[1,2,3,4,5,6,7,8,9,10].map(function(g){return '<i>'+g+'</i>'}).join('')+'</div><span>What it asks</span><span>How SKAI Space maps to it</span></div>';
+  h+=FW.map(function(f){var cells='';for(var g=1;g<=10;g++){var on=g>=f.lo&&g<=f.hi,dz=f.dz&&f.dz.indexOf(g)>=0;cells+='<i class="'+(dz?'dz':on?'on':'')+'"></i>'}
+    var span=f.lo===f.hi?'Grade '+f.lo:'Grades '+f.lo+'–'+(f.more?'12':f.hi);
+    return '<div class="cm-r'+(f.us?' us':'')+'" style="--c:'+f.c+'" data-tip="'+esc(f.tip)+'"><div class="cm-n"><span class="t">'+f.t+'</span><b>'+f.n+'</b><span class="by">'+f.by+'</span></div>'+
+      '<div class="cm-g" aria-label="'+span+'"><div class="cm-s">'+cells+'</div><span class="cm-more">'+(f.more||'')+'</span></div>'+
+      '<div class="cm-a">'+f.a+'</div><div class="cm-m">'+f.m+'</div></div>'}).join('');
+  $('cmap').innerHTML=h})();
+
+
+/* market positioning charts */
+var MK={"names": ["STEMpedia", "STEMROBO", "Robocraze", "Edubull", "CognoSpace", "Grobots", "RoboSpecies", "STEMbotix", "Next Skills 360", "OLL", "Meritus AI", "Avishkaar", "Creya"], "groups": {"Standardized distribution / onboarding element": [["Direct school enquiry / consultation", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Distributor / channel-partner programme", [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]], ["CSR implementation route advertised", [1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0]], ["GeM vendor registration / credentials advertised", [0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]], ["Physical lab layout / configuration planning", [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0]], ["Physical lab installation", [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0]], ["School-teacher training / induction", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1]], ["Vendor-provided educator option", [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0]], ["Continuing implementation / academic / technical support", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1]], ["Explicit maintenance / AMC service", [0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0]], ["Published implementation timeline", [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0]]], "Standardized Value Proposition": [["Apply classroom concepts through practical projects", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Build coding, AI, robotics or engineering capabilities", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Develop creativity, critical thinking and problem-solving", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Help teachers deliver practical learning confidently", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Reduce school staffing or lab-upkeep burden", [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0]], ["Recognize student achievement through showcases, competitions or certificates", [1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1]], ["Make learning visible to parents", [1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0]], ["Improve use of existing lab investments", [0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]]], "Standardized positioning": [["Explicit Composite Skill Lab category", [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0]], ["CSL compliance / inspection readiness", [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0]], ["One provider for physical lab design and installation", [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0]], ["Curriculum-led learning and progression", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]], ["Managed delivery / vendor educator option", [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0]], ["Published entry-to-premium lab tiers", [0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0]], ["Academic partnership / education accreditation highlighted", [0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0]], ["Existing-lab reuse, upgrade or activation", [0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]]]}};
+(function(){
+var N=MK.names, G=MK.groups;
+var D=G['Standardized distribution / onboarding element'], V=G['Standardized Value Proposition'], P=G['Standardized positioning'];
+function item(list,name){for(var i=0;i<list.length;i++)if(list[i][0]===name)return list[i][1];throw name}
+var SK={'Direct school enquiry / consultation':1,'Distributor / channel-partner programme':1,'CSR implementation route advertised':0,'GeM vendor registration / credentials advertised':1,'Physical lab layout / configuration planning':1,'Physical lab installation':1,'School-teacher training / induction':1,'Vendor-provided educator option':0,'Continuing implementation / academic / technical support':1,'Explicit maintenance / AMC service':1,'Published implementation timeline':1,
+ 'Apply classroom concepts through practical projects':1,'Build coding, AI, robotics or engineering capabilities':1,'Develop creativity, critical thinking and problem-solving':1,'Help teachers deliver practical learning confidently':1,'Reduce school staffing or lab-upkeep burden':1,'Recognize student achievement through showcases, competitions or certificates':1,'Make learning visible to parents':1,'Improve use of existing lab investments':1,
+ 'Explicit Composite Skill Lab category':1,'CSL compliance / inspection readiness':1,'One provider for physical lab design and installation':1,'Curriculum-led learning and progression':1,'Managed delivery / vendor educator option':0,'Published entry-to-premium lab tiers':0,'Academic partnership / education accreditation highlighted':0,'Existing-lab reuse, upgrade or activation':1};
+var ALL=N.concat(['SKAI Space']);
+function val(list,name,j){return j<N.length?item(list,name)[j]:SK[name]}
+var XI=[[P,'Explicit Composite Skill Lab category','CSL category'],[P,'CSL compliance / inspection readiness','Inspection readiness'],[D,'GeM vendor registration / credentials advertised','GeM'],[D,'CSR implementation route advertised','CSR route'],[P,'Published entry-to-premium lab tiers','Published tiers'],[P,'Existing-lab reuse, upgrade or activation','Lab reuse'],[D,'Published implementation timeline','Published timeline']];
+var YI=[[D,'Physical lab layout / configuration planning','Layout'],[D,'Physical lab installation','Installation'],[D,'School-teacher training / induction','Teacher training'],[D,'Vendor-provided educator option','Vendor educator'],[D,'Continuing implementation / academic / technical support','Continuing support'],[D,'Explicit maintenance / AMC service','Maintenance'],[V,'Reduce school staffing or lab-upkeep burden','Staffing relief'],[P,'Managed delivery / vendor educator option','Managed delivery'],[P,'One provider for physical lab design and installation','Single provider']];
+function sc(I,j){return I.reduce(function(a,x){return a+val(x[0],x[1],j)},0)}
+function has(I,j){return I.filter(function(x){return val(x[0],x[1],j)}).map(function(x){return x[2]})}
+var pts=ALL.map(function(n,j){return {n:n,x:sc(XI,j),y:sc(YI,j),hx:has(XI,j),hy:has(YI,j),us:j===N.length}});
+var comp=pts.filter(function(p){return !p.us});
+var mx=comp.reduce(function(a,p){return a+p.x},0)/comp.length, my=comp.reduce(function(a,p){return a+p.y},0)/comp.length;
+/* quadrant svg */
+var W=860,H=520,L=58,R=20,T=18,B=58,pw=W-L-R,ph=H-T-B;
+function X(v){return L+(v+0.5)/8*pw} function Y(v){return T+ph-(v+1)/10.8*ph}
+var o='';
+o+='<rect x="'+X(mx)+'" y="'+T+'" width="'+(L+pw-X(mx))+'" height="'+(Y(my)-T)+'" fill="#FDEEE6" opacity=".7"/>';
+o+='<rect x="'+L+'" y="'+T+'" width="'+(X(mx)-L)+'" height="'+(Y(my)-T)+'" fill="#E3F4FB" opacity=".55"/>';
+o+='<rect x="'+X(mx)+'" y="'+Y(my)+'" width="'+(L+pw-X(mx))+'" height="'+(T+ph-Y(my))+'" fill="#E6ECFA" opacity=".6"/>';
+o+='<rect x="'+L+'" y="'+Y(my)+'" width="'+(X(mx)-L)+'" height="'+(T+ph-Y(my))+'" fill="#F1F3F7"/>';
+for(var i=0;i<=7;i++)o+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+T+'" y2="'+(T+ph)+'" stroke="#fff" stroke-width="1"/><text class="qtick" x="'+X(i)+'" y="'+(T+ph+16)+'" text-anchor="middle">'+i+'</text>';
+for(i=0;i<=9;i++)o+='<line x1="'+L+'" x2="'+(L+pw)+'" y1="'+Y(i)+'" y2="'+Y(i)+'" stroke="#fff" stroke-width="1"/><text class="qtick" x="'+(L-8)+'" y="'+(Y(i)+4)+'" text-anchor="end">'+i+'</text>';
+o+='<line x1="'+X(mx)+'" x2="'+X(mx)+'" y1="'+T+'" y2="'+(T+ph)+'" stroke="#8C93AB" stroke-dasharray="4 4"/><line x1="'+L+'" x2="'+(L+pw)+'" y1="'+Y(my)+'" y2="'+Y(my)+'" stroke="#8C93AB" stroke-dasharray="4 4"/>';
+o+='<text class="qtick" x="'+(X(mx)+5)+'" y="'+(T+ph-24)+'">avg '+mx.toFixed(1)+'</text><text class="qtick" x="'+(X(mx)+5)+'" y="'+(Y(my)-6)+'">avg '+my.toFixed(1)+'</text>';
+o+='<text class="qlab" x="'+(L+pw-8)+'" y="'+(T+16)+'" text-anchor="end" fill="#B9480F">Full-service CSL partners</text>';
+o+='<text class="qlab" x="'+(L+8)+'" y="'+(T+16)+'" fill="#16799B">Managed programmes</text>';
+o+='<text class="qlab" x="'+(L+pw-8)+'" y="'+(T+ph-8)+'" text-anchor="end" fill="#223D87">Compliance-led lab suppliers</text>';
+o+='<text class="qlab" x="'+(L+8)+'" y="'+(T+ph-8)+'" fill="#5B6380">Kit and curriculum specialists</text>';
+o+='<text class="qax" x="'+(L+pw/2)+'" y="'+(H-12)+'" text-anchor="middle">Ready for CBSE and easy to buy: CSL offer, inspection-ready, GeM, CSR, tiers, lab reuse, timeline (of 7) →</text>';
+o+='<text class="qtick" x="'+L+'" y="'+(H-12)+'">Low</text><text class="qtick" x="'+(L+pw)+'" y="'+(H-12)+'" text-anchor="end">High</text>';
+o+='<text class="qax" transform="translate(16 '+(T+ph/2)+') rotate(-90)" text-anchor="middle">Runs the lab for the school: set-up, training, educators, support, upkeep (of 9) →</text>';
+/* group coincident points */
+var grp={};pts.forEach(function(p){var k=p.x+','+p.y;(grp[k]=grp[k]||[]).push(p)});
+var LBL={'Robocraze':'start','Grobots':'end','STEMbotix':'start'};
+Object.keys(grp).forEach(function(k){var g=grp[k],p=g[0],cx=X(p.x),cy=Y(p.y),us=g.some(function(q){return q.us});
+  var names=g.map(function(q){return q.n}).join(', ');
+  var tip='<b>'+esc(names)+'</b><br>Compliance '+p.x+'/7: '+(p.hx.join(', ')||'none')+'<br>Delivery '+p.y+'/9: '+(p.hy.join(', ')||'none');
+  o+='<g data-tip="'+esc(tip)+'"><circle cx="'+cx+'" cy="'+cy+'" r="16" fill="transparent"/>';
+  o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(us?10:7)+'" fill="'+(us?'#F46E36':'#2D55B5')+'" stroke="#fff" stroke-width="2"/>';
+  var anchor=p.x>=6.5?'end':'start', dx=anchor==='end'?-12:12, dy=4;
+  if(names==='Robocraze'){anchor='end';dx=6;dy=-12}
+  if(us){o+='<text x="'+(cx+14)+'" y="'+(cy+5)+'" style="font-family:var(--fd);font-weight:800;font-size:14px;fill:#B9480F">SKAI Space</text>'}
+  else o+='<text class="qtxt" x="'+(cx+dx)+'" y="'+(cy+dy)+'" text-anchor="'+anchor+'">'+esc(names)+'</text>';
+  o+='</g>'});
+$('quad').innerHTML=o;
+
+/* teardown table */
+function hb(v,m){var f=v/m,a=f*2*Math.PI,x=8+7*Math.sin(a),y=8-7*Math.cos(a),large=f>.5?1:0;
+  var path=f>=1?'<circle cx="8" cy="8" r="7" fill="#223D87"/>':f<=0?'':'<path d="M8 8 L8 1 A7 7 0 '+large+' 1 '+x.toFixed(2)+' '+y.toFixed(2)+' Z" fill="#223D87"/>';
+  return '<span class="hb"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#DDE3F0"/>'+path+'<circle cx="8" cy="8" r="7" fill="none" stroke="#223D87" stroke-width="1"/></svg>'+v+'/'+m+'</span>'}
+/* grades each provider advertises on its own site, Nov 2026 (KG = 0) */
+var GR={'STEMpedia':[1,12,'Grade-wise coding, AI and robotics curriculum for Grades 1–12'],
+ 'STEMROBO':[3,12,'Grade-wise certified lab curriculum for Classes 3–12'],
+ 'Robocraze':[3,10,'Grade-wise robotics curriculum for Classes 3–10'],
+ 'Edubull':[1,12,'Vishwakar AI & Robotics Lab: Class 1–12 curriculum'],
+ 'CognoSpace':[3,9,'650+ activities for Grades III–IX'],
+ 'Grobots':[0,9,'Pre-primary to Grade 9 (Toto pre-primary–2, curriculum 3–9); Composite Skills Lab for Grades 6–10'],
+ 'RoboSpecies':[3,12,'Curriculum from Class 3 through Class 12'],
+ 'STEMbotix':[5,12,'AI & Robotics Lab pathway for Class 5 to 12'],
+ 'Next Skills 360':[1,12,'Products for Classes 1–12; xSTREAM Labs for Classes 6–12'],
+ 'OLL':[1,10,'Programmes for Grades 1–10; Robotics & AI Lab for Grades 1–8'],
+ 'Meritus AI':[0,12,'K–12 kits and courses: screen-free kits to Grade 5, AI kits to Grade 12'],
+ 'Avishkaar':[1,12,'Innovator Curriculum for Grades I–XII'],
+ 'Creya':[1,12,'About 900 hours of curriculum across Grades 1–12'],
+ 'SKAI Space':[1,10,'Grades 1–10: Grades 3–9 live, Grades 1–2 and 10 in design']};
+function gbar(n){var g=GR[n];if(!g)return '<td class="gcell"><span class="q">?</span></td>';var us=n==='SKAI Space',w=5;
+  var svg='<svg viewBox="0 0 65 10" aria-hidden="true"><rect x="0" y="2" width="65" height="6" rx="3" fill="#E4EAF8"/><rect x="'+(g[0]*w)+'" y="2" width="'+((g[1]-g[0]+1)*w)+'" height="6" rx="3" fill="'+(us?'#F46E36':'#2D55B5')+'"/></svg>';
+  var lab=(g[0]===0?'KG':g[0])+'–'+g[1];
+  return '<td class="gcell" data-tip="'+esc('<b>'+esc(n)+'</b><br>'+esc(g[2]))+'"><span class="gbar">'+svg+lab+'</span></td>'}
+var PRICE={'Grobots':'₹1.8L–15L','STEMbotix':'₹3.0L–12.0L','Robocraze':'₹2.0L–6.5L','SKAI Space':'Nominal'};
+var EXTRA={'SKAI Space':[1,1]};/* evidence passport, mission-aware AI */
+var DIFF=[[D,'Vendor-provided educator option','Vendor educator'],[D,'Explicit maintenance / AMC service','Maintenance'],[V,'Make learning visible to parents','Parents see learning'],[P,'Existing-lab reuse, upgrade or activation','Lab reuse'],[P,'Published entry-to-premium lab tiers','Published tiers'],[D,'GeM vendor registration / credentials advertised','GeM'],[P,'Academic partnership / education accreditation highlighted','Accreditation']];
+var rows=ALL.map(function(n,j){return {n:n,j:j,d:D.reduce(function(a,x){return a+val(D,x[0],j)},0),v:V.reduce(function(a,x){return a+val(V,x[0],j)},0),p:P.reduce(function(a,x){return a+val(P,x[0],j)},0)}});
+rows.forEach(function(r){r.t=r.d+r.v+r.p});
+rows.sort(function(a,b){return (a.n==='SKAI Space'?-1:b.n==='SKAI Space'?1:0)||b.t-a.t});
+rows.forEach(function(r){r.rk=1+rows.filter(function(x){return x.t>r.t}).length});
+var us=rows.filter(function(r){return r.n==='SKAI Space'})[0];
+var top=rows.filter(function(r){return r.n!=='SKAI Space'}).slice(0,6);
+var LAG=[[D,'Vendor-provided educator option','No managed-educator option'],[P,'Published entry-to-premium lab tiers','No published price tiers'],[P,'Academic partnership / education accreditation highlighted','No accreditation']];
+$('lags').innerHTML=LAG.map(function(l){var who=ALL.filter(function(n,j){return j<N.length&&val(l[0],l[1],j)&&top.some(function(t){return t.n===n})});
+  return '<div class="lag"><b>'+l[2]+'</b><span>Offered by '+(who.join(', ')||'none of the top 6')+'</span></div>'}).join('');
+var th='<thead><tr><th>Provider</th><th>Grades<span class="gax">KG to 12</span></th><th class="num">Score</th><th class="grp">Onboarding</th><th>Value promise</th><th>Positioning</th>'+DIFF.map(function(d,i){return '<th'+(i===0?' class="grp"':'')+'>'+d[2]+'</th>'}).join('')+'<th class="grp">Skills Passport</th><th>Mission-aware AI</th><th class="grp">Upfront price</th></tr></thead>';
+var tb=rows.map(function(r){var us=r.n==='SKAI Space';
+  var cells=DIFF.map(function(d,i){var v=val(d[0],d[1],r.j);return '<td'+(i===0?' class="grp"':'')+'>'+(v?'<span class="y">✓</span>':'<span class="n">—</span>')+'</td>'}).join('');
+  var ex=us?'<td class="grp"><span class="y">✓</span></td><td><span class="y">✓</span></td>':(r.n==='Edubull'?'<td class="grp"><span class="q">?</span></td><td><span class="q">?</span></td>':'<td class="grp"><span class="n">—</span></td><td><span class="n">—</span></td>');
+  return '<tr'+(us?' class="us"':'')+'><td>'+esc(r.n)+'</td>'+gbar(r.n)+'<td class="num sc">'+r.t+'/27</td><td class="grp">'+hb(r.d,11)+'</td><td>'+hb(r.v,8)+'</td><td>'+hb(r.p,8)+'</td>'+cells+ex+'<td class="grp" style="white-space:nowrap;'+(us?'font-weight:700;color:#B9480F':'color:var(--mu)')+'">'+(PRICE[r.n]||'on request')+'</td></tr>'}).join('');
+$('tear').innerHTML=th+'<tbody>'+tb+'</tbody>';
+
+/* white space bars */
+var WS=[[V,'Apply classroom concepts through practical projects','Hands-on practical learning'],[V,'Build coding, AI, robotics or engineering capabilities','Coding, AI and robotics'],[V,'Develop creativity, critical thinking and problem-solving','Critical thinking'],[V,'Help teachers deliver practical learning confidently','Teacher confidence'],[D,'School-teacher training / induction','Teacher training'],[D,'Continuing implementation / academic / technical support','Continuing support'],[V,'Recognize student achievement through showcases, competitions or certificates','Showcases and certificates'],
+ null,[P,'Explicit Composite Skill Lab category','Explicit CSL offer'],[P,'Existing-lab reuse, upgrade or activation','Reuse existing lab'],[V,'Make learning visible to parents','Parents see learning'],
+ null,[V,'Reduce school staffing or lab-upkeep burden','Staffing relief'],[P,'Managed delivery / vendor educator option','Managed delivery'],[D,'Explicit maintenance / AMC service','Maintenance contract'],[D,'Published implementation timeline','Published timeline'],[P,'Academic partnership / education accreditation highlighted','Accreditation'],['X',0,'Evidence-linked Skills Passport',1],['X',0,'Mission-aware AI guidance',1]];
+$('ws').innerHTML=WS.map(function(w){if(!w)return '<div class="sep"></div>';
+  var c,u;if(w[0]==='X'){c=0;u=w[3]}else{c=item(w[0],w[1]).reduce(function(a,b){return a+b},0);u=SK[w[1]]}
+  var col=c>=11?'#9AA6C2':c>=5?'#2D55B5':'#F46E36';
+  return '<div class="l" title="'+esc(w[2])+'">'+esc(w[2])+'</div><div class="t" data-tip="<b>'+esc(w[2])+'</b><br>'+c+' of 13 providers advertise this"><div class="f" style="width:'+(c/13*100)+'%;background:'+col+'"></div></div><div class="v">'+c+'</div><div class="u" style="color:'+(u?'#1E8A5B':'#C9CFDD')+'">'+(u?'✓':'—')+'</div>'}).join('');
+
+/* price ranges */
+var PR=[['Grobots',[1.8,3.5,5,6,6.5,10,15]],['STEMbotix',[3,6,9,12]],['Robocraze',[2,3,4,6.5]],['SKAI Space',[0]]];
+var pw2=470,pl=92,pr2=20,top=14,rh=64,sx=function(v){return pl+v/15*(pw2-pl-pr2)};
+var q='';for(var t=0;t<=15;t+=5)q+='<line x1="'+sx(t)+'" x2="'+sx(t)+'" y1="'+top+'" y2="'+(top+rh*4)+'" stroke="#E1E6F0"/><text class="qtick" x="'+sx(t)+'" y="'+(top+rh*4+16)+'" text-anchor="middle">₹'+t+'L</text>';
+PR.forEach(function(r,i){var y=top+rh*i+rh/2,us=r[0]==='SKAI Space',mn=Math.min.apply(0,r[1]),mxp=Math.max.apply(0,r[1]);
+  q+='<text x="'+(pl-10)+'" y="'+(y+4)+'" text-anchor="end" style="font-family:var(--fd);font-weight:700;font-size:12.5px;fill:'+(us?'#B9480F':'#232B57')+'">'+r[0]+'</text>';
+  if(!us){q+='<g data-tip="<b>'+r[0]+'</b><br>'+r[1].length+' published packages, ₹'+mn+'L to ₹'+mxp+'L"><rect x="'+sx(mn)+'" y="'+(y-10)+'" width="'+(sx(mxp)-sx(mn))+'" height="20" fill="transparent"/><line x1="'+sx(mn)+'" x2="'+sx(mxp)+'" y1="'+y+'" y2="'+y+'" stroke="#2D55B5" stroke-width="3" stroke-linecap="round"/>';
+    r[1].forEach(function(v){q+='<circle cx="'+sx(v)+'" cy="'+y+'" r="5" fill="#2D55B5" stroke="#fff" stroke-width="2"/>'});q+='</g>'}
+  else{q+='<g data-tip="<b>SKAI Space</b><br>Nominal upfront fee; SKAI Space funds the lab. ₹2,500 per student per year"><circle cx="'+sx(0)+'" cy="'+y+'" r="8" fill="#F46E36" stroke="#fff" stroke-width="2"/><text x="'+(sx(0)+14)+'" y="'+(y-2)+'" style="font-family:var(--fd);font-weight:800;font-size:13px;fill:#B9480F">Nominal upfront fee</text><text class="qtick" x="'+(sx(0)+14)+'" y="'+(y+13)+'">₹2,500 per student per year</text></g>'}});
+$('price').innerHTML=q;
+})();
+/* hover tips */
+(function(){var tip=document.createElement('div');tip.className='tip';tip.hidden=true;$('stage').appendChild(tip);
+  function sc(){var m=/scale\(([\d.]+)\)/.exec($('stage').style.transform);return m?+m[1]:1}
+  document.addEventListener('mouseover',function(e){var t=e.target.closest('[data-tip]');if(!t){tip.hidden=true;return}
+    tip.innerHTML=t.getAttribute('data-tip');tip.hidden=false;var r=t.getBoundingClientRect(),sr=$('stage').getBoundingClientRect(),k=sc();
+    var x=(r.left+r.width/2-sr.left)/k,y=(r.top-sr.top)/k;tip.style.left=Math.min(Math.max(x-140,8),1280-290)+'px';tip.style.top=Math.max(y-tip.offsetHeight-10,8)+'px'});
+})();
+
+/* product pop-ups on the "What's inside" slide */
+var PD=[{"k": "mission", "t": "Mission platform", "tag": "Problem first, then the build", "img": ["thumb-clothes.jpg", "thumb-kit.jpg"], "cap": "Save the Clothes, a solo digital mission, leads into Weather Wise Bot, a group mission with a kit.", "who": ["Students", "Teachers", "School admin"], "what": "The digital home of every SKAI mission: 40 missions a year in each grade, from Grade 1 to Grade 10. Every mission frames a real problem first, then takes the child through the same four steps.", "fn": [["Frames the problem", "Each mission opens with a real-world problem, so the child knows why they are building before they build."], ["Runs the four steps", "Research and understand, make, innovate, reflect: the same journey in every mission and every grade."], ["Pairs solo and team play", "16 solo, 8 group digital, 8 group with a kit and 8 teacher-led missions a grade. A child plays alone first, then with the team."], ["Moves to the build table", "Group missions with a kit carry on from the tablet to the build table, so digital and hands-on work stay one mission."], ["Lets teachers run the room", "Teachers assign missions by grade, schedule cohorts and watch a live view of the session."], ["Records every step", "What each child does is captured as evidence, which feeds the Skills Passport and the school dashboard."]], "diff": "Most labs hand out kits and projects. Our missions make the child understand the problem before building, so the build becomes learning, not assembly."}, {"k": "swiftee", "t": "Swiftee, the AI companion", "tag": "Hints, checks and reflection, inside every mission", "img": ["swiftee.png"], "cap": "Swiftee travels with each student through every mission.", "who": ["Students", "Teachers"], "what": "Swiftee is the AI companion every student meets inside every mission. It knows which mission the child is on and which step they have reached, so its help fits that moment.", "fn": [["Gives hints", "When a child is stuck, Swiftee nudges them towards the next step so they keep moving on their own."], ["Checks reasoning", "It asks the child to explain a choice and checks that the thinking holds up before they move on."], ["Prompts reflection", "At the end of a mission it asks what worked and what they would change; the reflection becomes evidence."], ["Frees the teacher", "Because Swiftee guides each child, the teacher facilitates the room rather than lectures. No domain expert needed."]], "diff": "Mission-aware AI guidance: none of the 13 providers we compared offer it. It is also why teachers do not need to be domain experts."}, {"k": "passport", "t": "Skills Passport and dashboard", "tag": "Proof of skills parents can hold", "img": ["passport.jpg"], "cap": "The SKAI Space Skills Passport: a stamp for every verified mission.", "who": ["Students", "Parents", "Teachers", "School leaders"], "what": "Two views of the same evidence. The Skills Passport is a physical, QR-linked passport the child keeps. The dashboard is what teachers and school leaders see.", "fn": [["Stamps verified skills", "Every verified mission earns a stamp, so a year of work becomes a record the child can hold."], ["Brings parents in", "The QR code opens the child's record, so parents see the skills, not just attendance."], ["Rewards real growth", "Certificates and badges are earned for verified skill growth, not for turning up."], ["Shows the school its progress", "Leaders see skill growth, usage, mission completion and evidence quality, with reports for the principal."], ["Flags where to step in", "The dashboard alerts a teacher when a child or a class needs help."]], "diff": "An evidence-linked Skills Passport: none of the 13 providers we compared offer one. Proof of skills, not just attendance."}];
+var pdAt=0;
+function pdImg(n){return '<img src="'+n+'" alt="" class="'+(n==='swiftee.png'?'sw':'')+'">'}
+function openPd(i){pdAt=(i+PD.length)%PD.length;var p=PD[pdAt];
+  $('pdEb').textContent='Market differentiator · '+(pdAt+1)+' of '+PD.length;$('pdTitle').textContent=p.t;$('pdTag').textContent=p.tag;
+  $('pdVis').innerHTML=p.img.map(pdImg).join('')+'<div class="cap">'+esc(p.cap)+'</div><div class="k" style="font-family:var(--fd);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-top:6px">Who uses it</div><div class="who">'+p.who.map(function(w){return '<span>'+esc(w)+'</span>'}).join('')+'</div>';
+  $('pdTxt').innerHTML='<div class="k">What it is</div><p>'+esc(p.what)+'</p><div class="k">What it does</div><div class="pd-fn">'+
+    p.fn.map(function(f){return '<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'}).join('')+'</div>'+
+    '<div class="pd-diff"><div class="k">How we are different</div><p>'+esc(p.diff)+'</p></div>';
+  $('pdDots').innerHTML=PD.map(function(x,k){return '<button type="button" aria-label="'+esc(x.t)+'" class="'+(k===pdAt?'on':'')+'" data-pdn="'+k+'"></button>'}).join('');
+  $('pdPrev').textContent='← '+PD[(pdAt+PD.length-1)%PD.length].t.split(',')[0];$('pdNext').textContent=PD[(pdAt+1)%PD.length].t.split(',')[0]+' →';
+  $('pdModal').hidden=false;$('pdClose').focus()}
+function closePd(){$('pdModal').hidden=true;var c=document.querySelector('.slide.on [data-pd="'+PD[pdAt].k+'"]');if(c)c.focus()}
+document.addEventListener('click',function(e){var c=e.target.closest('[data-pd]');if(c){e.stopPropagation();openPd(PD.map(function(p){return p.k}).indexOf(c.dataset.pd));return}
+  var d=e.target.closest('[data-pdn]');if(d){openPd(+d.dataset.pdn)}});
+document.addEventListener('keydown',function(e){var c=e.target.closest&&e.target.closest('[data-pd]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();c.click()}},true);
+$('pdClose').onclick=closePd;$('pdPrev').onclick=function(){openPd(pdAt-1)};$('pdNext').onclick=function(){openPd(pdAt+1)};
+$('pdModal').addEventListener('click',function(e){if(e.target===$('pdModal'))closePd()});
+
+/* certification logos: files named logo-google, logo-aws, logo-adobe (.svg or .png) next to this page; the name shows until they are added */
+[].forEach.call(document.querySelectorAll('img.cert-img'),function(im){var ext=['svg','png'],k=0;
+  im.onerror=function(){k++;if(k<ext.length){im.src='logo-'+im.dataset.logo+'.'+ext[k];return}var t=document.createElement('span');t.className='cert-t';t.textContent=im.alt;im.replaceWith(t)};
+  im.src='logo-'+im.dataset.logo+'.'+ext[0]});
+
+/* agenda: built from sections below */
+/* ── navigation ── */
+var app=$('app'),stage=$('stage'),vp=$('vp'),ALL=[].slice.call(document.querySelectorAll('.slide')),slides=ALL.slice(),cur=0,secs=[];
+/* builds the slide list, page numbers, section tabs, cover agenda and part lists from the slides that are switched on */
+function buildNav(){slides=ALL.filter(function(s){return !s.classList.contains('fin-hide')});
+secs=[];slides.forEach(function(s,i){var n=s.dataset.sec;var f=secs.filter(function(x){return x.n===n})[0];if(!f){f={n:n,a:i,b:i};secs.push(f)}f.b=i});
+slides.forEach(function(sl,i){var pg=sl.querySelector('.pg');if(pg)pg.textContent=i});
+slides.forEach(function(sl,i){if(!sl.classList.contains('divider'))return;var h='',j=i+1;
+  while(j<slides.length&&!slides[j].classList.contains('divider')&&slides[j].dataset.sec===sl.dataset.sec){
+    var t=slides[j].querySelector('.ttl'),tag=slides[j].querySelector('.tag-int,.tbf');
+    h+='<button type="button" class="dv-item" data-i="'+j+'"><span class="dv-n">'+j+'</span><span class="dv-t">'+esc(t?t.textContent:slides[j].dataset.title)+'</span>'+(tag?'<span class="dv-tag">'+esc(tag.textContent)+'</span>':'<span></span>')+'<span class="dv-go">→</span></button>';j++}
+  sl.querySelector('.dv-list').innerHTML=h;
+  var parts=slides.map(function(x,k){return [x,k]}).filter(function(x){return x[0].classList.contains('divider')&&x[0].dataset.sec===sl.dataset.sec});
+  sl.querySelector('.dv-parts').innerHTML=parts.map(function(x,n){return '<button type="button" class="dv-p'+(x[1]===i?' on':'')+'" data-i="'+x[1]+'">0'+(n+1)+' · '+esc(x[0].dataset.title)+'</button>'}).join('')});
+$('agenda').innerHTML=secs.filter(function(x){return x.n!=='Cover'}).map(function(x,k){return '<button type="button" data-i="'+x.a+'"><span class="n">0'+(k+1)+'</span><span class="t">'+esc(x.n)+'</span><span class="r">'+(x.a===x.b?'Slide '+x.a:'Slides '+x.a+'–'+x.b)+'</span></button>'}).join('');
+$('tabs').innerHTML=secs.filter(function(s){return s.n!=='Cover'}).map(function(s){return '<button class="tab" type="button" data-i="'+s.a+'">'+esc(s.n)+'</button>'}).join('');
+}
+buildNav();
+function go(i,push){cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach(function(s,j){s.classList.toggle('on',j===cur)});setTimeout(function(){document.dispatchEvent(new CustomEvent('slide:on'))},30);
+  var s=slides[cur];$('count').textContent=cur?cur+' / '+(slides.length-1):'Cover';
+  $('prev').disabled=cur===0;$('next').disabled=cur===slides.length-1;
+  [].forEach.call(document.querySelectorAll('.tab'),function(t){t.classList.toggle('on',s.dataset.sec===slides[+t.dataset.i].dataset.sec)});
+  var f=s.querySelector('iframe[data-src]');if(f&&!f.getAttribute('src'))f.src=f.dataset.src;
+  if(push!==false){var h=cur?'#slide-'+cur:'#cover';if(location.hash!==h){try{history.replaceState(null,'',h)}catch(e){location.hash=h}}}
+  if(app.classList.contains('reflow'))vp.scrollTop=0;
+}
+function fromHash(){var h=(location.hash||'').slice(1).toLowerCase();var m=/^slide-(\d+)$/.exec(h);var i=m?+m[1]:0;go(i<slides.length?i:0,false)}
+$('prev').onclick=function(){go(cur-1)};$('next').onclick=function(){go(cur+1)};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-i]');if(t&&!t.matches('option'))go(+t.dataset.i)});
+document.addEventListener('keydown',function(e){if(e.target.closest('input,select,textarea'))return;if(!$('pdModal').hidden){if(e.key==='Escape')closePd();else if(e.key==='ArrowRight')openPd(pdAt+1);else if(e.key==='ArrowLeft')openPd(pdAt-1);return}if(!$('phModal').hidden){if(e.key==='Escape')$('phModal').hidden=true;return}if(!$('overlay').hidden){if(e.key==='Escape')closeOv();return}
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);});
+window.addEventListener('hashchange',fromHash);
+$('fsBtn').onclick=function(){try{var r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(function(){})}catch(e){}};
+function fit(){var w=vp.clientWidth,h=vp.clientHeight;
+  if(window.innerWidth<820){app.classList.add('reflow');stage.style.transform='';return}
+  app.classList.remove('reflow');var s=Math.min((w-20)/1280,(h-16)/720);stage.style.transform='scale('+s+')'}
+window.addEventListener('resize',fit);document.addEventListener('fullscreenchange',function(){setTimeout(fit,50)});fit();fromHash();
+function closeOv(){$('overlay').hidden=true}
+function openPh(i){var p=PH[i];$('phWin').textContent=win(p);$('phTitle').textContent=p.n;
+  $('phBody').innerHTML=CK.filter(function(r){return r[0]===i}).map(function(r){return '<tr><td class="t">'+(CK.indexOf(r)+1)+'</td><td>'+esc(r[1])+'</td><td><span class="own '+ON[r[2]][1]+'">'+ON[r[2]][0]+'</span></td><td class="t">'+r[3]+'</td></tr>'}).join('');
+  $('phModal').hidden=false;$('phClose').focus()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ph]');if(b)openPh(+b.dataset.ph);if(e.target.id==='phModal'||e.target.id==='phClose')$('phModal').hidden=true});
+$('expand').onclick=function(){var f=$('ovFrame');if(!f.getAttribute('src'))f.src='mission-map.html';$('overlay').hidden=false};
+$('closeOv').onclick=closeOv;
+})();
+</script>
+</body>
+</html>
